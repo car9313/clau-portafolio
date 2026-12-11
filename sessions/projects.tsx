@@ -14,7 +14,7 @@ const Projects = () => {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="section-container py-16 sm:py-24"
+      className="section-container py-16 sm:pt-24 sm:pb-14"
     >
       <SectionTitle
         id="projects-title"
