@@ -412,18 +412,21 @@ export function HeroGraph({ className }: { className?: string }) {
               }}
               transition={{
                 offsetDistance: {
-                  duration: 4.5,
+                  duration: 7,
                   ease: "easeInOut",
                   repeat: Infinity,
-                  repeatDelay: 4.5, // las dos fases se alternan en un ciclo de 9 s
-                  delay: phase * 4.5,
+                  // Las dos fases se alternan: 7 s en tránsito + 7 s en pausa
+                  // por fase ⇒ el pulso cruza la cadena cada 14 s (cadencia
+                  // de calma, no de notificación).
+                  repeatDelay: 7,
+                  delay: phase * 7,
                 },
                 opacity: {
-                  duration: 4.5,
+                  duration: 7,
                   times: [0, 0.12, 0.88, 1],
                   repeat: Infinity,
-                  repeatDelay: 4.5,
-                  delay: phase * 4.5,
+                  repeatDelay: 7,
+                  delay: phase * 7,
                 },
               }}
             />
