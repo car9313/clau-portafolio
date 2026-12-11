@@ -172,10 +172,11 @@
     scroll-margin-top: 7rem;
   }
 
-  /* Etiqueta de datos: la tipografía firma del sitio. Sentence case, sin
-     tracking artificioso: el mono ya la distingue. */
+  /* Etiqueta de datos: sentence case, sin tracking artificioso. Ya no es
+     mono: el mono queda reservado para datos medibles (números, chips de
+     stack, identificadores); el meta en verso va en Inter. */
   .data-label {
-    @apply font-mono text-sm text-muted-foreground;
+    @apply text-[13px] text-muted-foreground;
   }
 
   .section-title {

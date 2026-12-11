@@ -29,7 +29,7 @@ const Projects = () => {
         ))}
       </div>
 
-      <p className="mt-8 border-t border-border pt-6 font-mono text-sm text-muted-foreground">
+      <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
         {projects.length} expedientes publicados. Cada cifra citada existe en
         su repositorio.
       </p>
