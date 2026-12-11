@@ -450,8 +450,9 @@ export function HeroGraph({ className }: { className?: string }) {
           <span>
             <span className="font-mono font-semibold text-foreground">
               {activeNode.label}
-            </span>{" "}
-            — {activeNode.caption}
+            </span>
+            {": "}
+            {activeNode.caption}
           </span>
         ) : (
           <span>
