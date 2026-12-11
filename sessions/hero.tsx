@@ -19,9 +19,7 @@ const Hero = () => {
     <section id="hero" className="section-container flex min-h-[calc(100svh-5rem)] flex-col justify-center pt-28 pb-16 sm:pt-32">
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p className="data-label">
-            {site.name} · {site.headline}
-          </p>
+          <p className="data-label">{site.headline}</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Software cuya calidad se puede{" "}
             <span className="text-primary">comprobar</span>.
