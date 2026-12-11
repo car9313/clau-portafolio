@@ -17,7 +17,7 @@ export const projects: Project[] = [
       "Herramienta de aprendizaje para desarrolladores que necesitan construir con IA y no tienen un mapa mental del campo. Une un grafo de 39 competencias ordenado por prerrequisitos con un motor de evaluación que calcula qué sabes y cuándo repasarlo: una competencia no guarda estado, se proyecta desde un registro append-only de intentos. El resultado es una exportación estática de 85 páginas, sin backend, sin cuentas y sin claves de API, con coste de infraestructura cero.",
     year: 2026,
     role: "Producto, diseño y desarrollo",
-    duration: "Fases 1–3 · 2 días",
+    duration: "Fases 1–3, 2 días",
     impact: [
       "39 competencias y 156 ítems publicados, con justificación por cada distractor",
       "186 tests y 6 gates de CI: tipos, lint, tests, contenido, build y accesibilidad",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
       "Migración de la lógica —no del código— de un nomenclador administrativo en Angular 21 a React 19. Lo que viaja son contratos verificados, reglas de negocio y decisiones de UX; lo que no viaja es Angular, PrimeNG y la deuda acumulada. Incluye login con refresh token cifrado, RBAC en tres capas, tabla con búsqueda sin acentos, orden y filtros sincronizados con la URL, alta y edición con validación Zod, y un inicio con métricas derivadas. Al no disponer de credenciales válidas del backend, la aplicación se construye y se prueba contra MSW con los 249 países reales exportados del API: los datos no se inventaron.",
     year: 2026,
     role: "Arquitectura y desarrollo",
-    duration: "Fases F0–F7 · 1 día",
+    duration: "Fases F0–F7, 1 día",
     impact: [
       "178 pruebas unitarias y de integración (25 archivos) y 12 pruebas e2e en navegador real",
       "Presupuesto de arranque de 184 KB gzip que rompe el build si se excede",

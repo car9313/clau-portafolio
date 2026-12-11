@@ -55,35 +55,38 @@
 }
 
 .dark {
-  /* 0.145 → 0.155: el base sube un punto para que el charco de luz tenga
-     rango hacia arriba; las superficies (card/popover) suben con él y la
-     separación bg→card se conserva. */
-  --background: oklch(0.16 0.022 285);
-  --foreground: oklch(0.95 0.008 285);
-  --card: oklch(0.195 0.015 285);
-  --card-foreground: oklch(0.95 0.008 285);
-  --popover: oklch(0.195 0.015 285);
-  --popover-foreground: oklch(0.95 0.008 285);
-  /* Violeta más claro en oscuro: ~6:1 sobre el fondo. */
-  --primary: oklch(0.68 0.17 285);
-  --primary-foreground: oklch(0.12 0.02 285);
-  --secondary: oklch(0.24 0.015 285);
-  --secondary-foreground: oklch(0.92 0.01 285);
-  --muted: oklch(0.24 0.015 285);
-  --muted-foreground: oklch(0.68 0.02 285);
-  --accent: oklch(0.26 0.03 285);
-  --accent-foreground: oklch(0.95 0.008 285);
+  /*
+   * Paleta "violeta profundo" (variante C, inspirada en la escala de Firefox
+   * pero sin adoptar su saturación completa): el campo deja de ser un negro
+   * con tinte y pasa a ser violeta oscuro real (croma 0.06, antes 0.022).
+   * La jerarquía se mantiene: bg 19% → card 24% → secondary 28% → border 33%,
+   * y el texto secundario sube a 78% para conservar ≥7:1 sobre el campo.
+   */
+  --background: oklch(0.19 0.06 292);
+  --foreground: oklch(0.96 0.015 293);
+  --card: oklch(0.24 0.075 294);
+  --card-foreground: oklch(0.96 0.015 293);
+  --popover: oklch(0.24 0.075 294);
+  --popover-foreground: oklch(0.96 0.015 293);
+  /* Violeta claro en oscuro: ~8:1 sobre el fondo. */
+  --primary: oklch(0.72 0.15 290);
+  --primary-foreground: oklch(0.18 0.05 292);
+  --secondary: oklch(0.28 0.09 295);
+  --secondary-foreground: oklch(0.93 0.03 295);
+  --muted: oklch(0.28 0.09 295);
+  --muted-foreground: oklch(0.78 0.05 295);
+  --accent: oklch(0.28 0.09 295);
+  --accent-foreground: oklch(0.93 0.03 295);
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.12 0 0);
-  --border: oklch(0.28 0.015 285);
-  --input: oklch(0.28 0.015 285);
-  --ring: oklch(0.68 0.17 285);
+  --border: oklch(0.33 0.1 296);
+  --input: oklch(0.33 0.1 296);
+  --ring: oklch(0.72 0.15 290);
 
-  /* En oscuro el charco de luz sube (el base es más profundo) y el grano
-     también: sobre superficies oscuras la misma opacidad desaparece. */
+  /* Charco de luz con más croma para que lea violeta sobre el campo nuevo. */
   --bg-glow: radial-gradient(
-    1400px 760px at 50% -60px,
-    oklch(0.68 0.17 285 / 0.24),
+    1200px 620px at 50% -80px,
+    oklch(0.55 0.18 292 / 0.32),
     transparent 72%
   );
   --bg-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
@@ -172,10 +175,11 @@
     scroll-margin-top: 7rem;
   }
 
-  /* Etiqueta de datos: la tipografía firma del sitio. Sentence case, sin
-     tracking artificioso: el mono ya la distingue. */
+  /* Etiqueta de datos: sentence case, sin tracking artificioso. Ya no es
+     mono: el mono queda reservado para datos medibles (números, chips de
+     stack, identificadores); el meta en verso va en Inter. */
   .data-label {
-    @apply font-mono text-sm text-muted-foreground;
+    @apply text-[13px] text-muted-foreground;
   }
 
   .section-title {

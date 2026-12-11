@@ -27,7 +27,7 @@ export function SkillCategory({
         </div>
         <div>
           <h3 className="text-base font-semibold text-foreground">{title}</h3>
-          <p className="font-mono text-xs text-muted-foreground">{description}</p>
+          <p className="text-xs text-muted-foreground">{description}</p>
         </div>
       </div>
       <ul className="mt-5 space-y-2">
