@@ -45,7 +45,7 @@ export default async function OpengraphImage() {
               backgroundColor: "#8b5cf6",
             }}
           />
-          claudia alfonso · expedientes
+          claudia alfonso
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -83,7 +83,10 @@ export default async function OpengraphImage() {
             color: "#6f6880",
           }}
         >
-          <span>{site.name} · {site.role}</span>
+          <span style={{ display: "flex", gap: "10px" }}>
+            <span style={{ display: "flex" }}>{site.name}</span>
+            <span style={{ display: "flex" }}>{site.role}</span>
+          </span>
           <span>expedientes en /proyectos</span>
         </div>
       </div>

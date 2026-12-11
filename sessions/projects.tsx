@@ -14,7 +14,7 @@ const Projects = () => {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="section-container py-16 sm:py-24"
+      className="section-container py-16 sm:pt-24 sm:pb-14"
     >
       <SectionTitle
         id="projects-title"
@@ -29,9 +29,9 @@ const Projects = () => {
         ))}
       </div>
 
-      <p className="mt-8 border-t border-border pt-6 font-mono text-sm text-muted-foreground">
-        {projects.length} expedientes publicados · cada cifra citada existe en
-        su repositorio
+      <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
+        {projects.length} expedientes publicados. Cada cifra citada existe en
+        su repositorio.
       </p>
     </section>
   );

@@ -67,11 +67,9 @@ export default async function ProjectPage({
         </Link>
 
         <header className="mt-6">
-          <p className="data-label flex flex-wrap items-center gap-x-2">
-            <span>{project.year}</span>
-            <span aria-hidden="true">·</span>
+          <p className="data-label flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-mono tabular-nums">{project.year}</span>
             <span>{project.role}</span>
-            <span aria-hidden="true">·</span>
             <span>{project.duration}</span>
             <span
               className={cn(

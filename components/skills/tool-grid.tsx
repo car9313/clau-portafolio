@@ -13,8 +13,8 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
       <h3 className="text-base font-semibold text-foreground">
         Herramientas y tecnologías del día a día
       </h3>
-      <p className="mt-1 font-mono text-sm text-muted-foreground">
-        stack de desarrollo y productividad
+      <p className="mt-1 text-sm text-muted-foreground">
+        Stack de desarrollo y productividad
       </p>
       <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
         {tools.map((tool) => (
