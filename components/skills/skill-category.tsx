@@ -20,21 +20,23 @@ export function SkillCategory({
   icon,
 }: SkillCategoryProps) {
   return (
-    <div className="rounded-2xl border border-border bg-card/50 p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+    <div className="rounded-lg border border-border bg-card/50 p-6">
+      <div className="flex items-center gap-3">
+        <div className="flex size-9 items-center justify-center rounded-md bg-primary/10 text-primary">
           {icon}
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <h3 className="text-base font-semibold text-foreground">{title}</h3>
+          <p className="font-mono text-xs text-muted-foreground">{description}</p>
         </div>
       </div>
-      <div className="mt-6 space-y-3">
+      <ul className="mt-5 space-y-2">
         {skills.map((skill) => (
-          <SkillCard key={skill.name} {...skill} />
+          <li key={skill.name}>
+            <SkillCard {...skill} />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

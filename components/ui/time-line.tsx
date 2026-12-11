@@ -1,138 +1,98 @@
 "use client";
 
-import {
-  useScroll,
-  useSpring,
-  motion,
-  useTransform,
-  useInView,
-} from "motion/react";
-import { useState, useRef } from "react";
+import Link from "next/link";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useRef } from "react";
 
-const timelineEvents = [
-  {
-    year: 2016,
-    title: "Flowers & Saints Founded",
-    description:
-      "Our journey began with a passion for minimal design and floral artistry.",
-    details:
-      "Founded by Jane Doe and John Smith, Flowers & Saints started as a small studio in Sydney's Surry Hills, combining their love for minimalist design and botanical beauty.",
-  },
+import { cn } from "@/lib/utils";
+import { timelineEntries } from "@/data/timeline";
 
-  {
-    year: 2021,
-    title: "Collaboration with Top Brands",
-    description:
-      "Partnered with leading lifestyle brands to create exclusive collections.",
-    details:
-      "Our collaborations included limited edition prints with Australian fashion label Zimmermann and a bespoke fragrance line with Aesop.",
-  },
-  {
-    year: 2022,
-    title: "International Recognition",
-    description: "Received the prestigious International Floral Design Award.",
-    details:
-      "Our 'Ethereal Echoes' installation, which combined holographic projections with live flowers, won the gold medal at the Chelsea Flower Show.",
-  },
-];
-
+/**
+ * Timeline del expediente "Sobre mí". Cambios sobre la versión anterior:
+ *  • Datos reales desde `data/timeline.ts` (antes: "Flowers & Saints",
+ *    "Jane Doe" — contenido placeholder de otra web).
+ *  • El contenido se pinta visible por defecto: antes cada tarjeta nacía con
+ *    `opacity: 0` a la espera del scroll, y la sección entera quedaba vacía
+ *    si el reveal no llegaba a dispararse.
+ *  • Una sola columna en móvil (antes la retícula alternada colapsaba).
+ *  • La línea de progreso se liga al scroll (es el único movimiento de esta
+ *    sección); cada hito ya cuenta lo suyo y enlaza a su expediente.
+ */
 export default function Timeline() {
-  const [expandedEvent, setExpandedEvent] = useState<number | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"],
+    offset: ["start 85%", "end 65%"],
   });
-
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
     damping: 30,
     restDelta: 0.001,
   });
-  return (
-    <div ref={containerRef} className="bg-background overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative">
-          {/* Vertical line */}
-          <motion.div
-            className="absolute left-1/2 transform -translate-x-1/2 w-0.75 h-full bg-primary/20"
-            style={{ scaleY: scaleX }}
-          />
-          <motion.div
-            className="sticky top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-primary"
-            style={{ y: useTransform(scrollYProgress, [0, 1], [0, 100]) }}
-          ></motion.div>
-
-          {timelineEvents.map((event, index) => (
-            <TimelineEvent
-              key={event.year}
-              event={event}
-              index={index}
-              isExpanded={expandedEvent === index}
-              onToggle={() =>
-                setExpandedEvent(expandedEvent === index ? null : index)
-              }
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function TimelineEvent({
-  event,
-  index,
-  isExpanded,
-  onToggle,
-}: {
-  event: (typeof timelineEvents)[0];
-  index: number;
-  isExpanded: boolean;
-  onToggle: () => void;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
 
   return (
-    <motion.div
-      ref={ref}
-      className={`mb-8 flex justify-between items-center w-full ${index % 2 === 0 ? "flex-row-reverse" : ""}`}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-      transition={{ duration: 0.8, delay: index * 0.1 }}
-    >
-      <div className="w-5/12" />
-      <div className="z-20">
-        <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-full">
-          <div className="w-3 h-3 bg-background rounded-full" />
-        </div>
-      </div>
-      <motion.div
-        className="w-5/12 cursor-pointer"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={onToggle}
+    <div ref={containerRef} className="relative">
+      {/* Riel: hairline estructural. Móvil: a la izquierda; escritorio: al centro. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-2 left-[7px] w-px bg-border sm:left-1/2 sm:-translate-x-1/2"
       >
-        <div className="p-4 bg-background rounded-lg shadow-md border border-primary/10">
-          <span className="font-bold text-primary">{event.year}</span>
-          <h3 className="text-lg font-semibold mb-1">{event.title}</h3>
-          <p className="text-muted-foreground">{event.description}</p>
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{
-              height: isExpanded ? "auto" : 0,
-              opacity: isExpanded ? 1 : 0,
-            }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <p className="mt-2 text-sm text-muted-foreground">
-              {event.details}
-            </p>
-          </motion.div>
-        </div>
-      </motion.div>
-    </motion.div>
+        <motion.div
+          style={{ scaleY }}
+          className="h-full w-full origin-top bg-primary/50"
+        />
+      </div>
+
+      <ol className="space-y-8 sm:space-y-10">
+        {timelineEntries.map((event, index) => {
+          const isLeft = index % 2 === 0;
+          return (
+            <li
+              key={`${event.year}-${event.title}`}
+              className={cn(
+                "relative pl-8",
+                // En sm+ la tarjeta ocupa la mitad del ancho, alternando lado.
+                isLeft ? "sm:mr-auto sm:pr-10" : "sm:ml-auto sm:pl-10",
+                "sm:w-1/2",
+              )}
+            >
+              {/* Nodo sobre el riel */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute left-0 top-3 size-[15px] rounded-full border-[3px] border-primary bg-background",
+                  isLeft
+                    ? "sm:left-full sm:-translate-x-1/2"
+                    : "sm:left-0 sm:-translate-x-1/2",
+                )}
+              />
+              <div className="rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary/40">
+                <p className="font-mono text-sm font-semibold text-primary">
+                  {event.year}
+                </p>
+                <h3 className="mt-1 text-base font-semibold text-card-foreground">
+                  {event.href ? (
+                    <Link
+                      href={event.href}
+                      className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    >
+                      {event.title}
+                    </Link>
+                  ) : (
+                    event.title
+                  )}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/90 text-pretty">
+                  {event.description}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground text-pretty">
+                  {event.details}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

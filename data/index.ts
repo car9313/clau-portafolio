@@ -1,61 +1,42 @@
 import { Github, Linkedin, Mail } from "lucide-react";
-export const navItems = [
-  { name: "About", link: "#about" },
-  { name: "Projects", link: "#projects" },
-  { name: "Services", link: "#services" },
-  { name: "Contact", link: "#contact" },
+import { site } from "./site";
+
+/**
+ * Navegación del sitio. El orden sigue el orden real de las secciones en la
+ * página (Proyectos → Habilidades → Servicios → Sobre mí → Contacto), para que
+ * el menú no prometa un recorrido distinto al que existe.
+ *
+ * IMPORTANTE: viaja del layout (server) al FloatingNav (client), así que solo
+ * contiene datos serializables. Los iconos los resuelve el cliente por ancla.
+ */
+export const navItems: { name: string; link: string }[] = [
+  { name: "Proyectos", link: "#projects" },
+  { name: "Habilidades", link: "#skills" },
+  { name: "Servicios", link: "#services" },
+  { name: "Sobre mí", link: "#about" },
+  { name: "Contacto", link: "#contact" },
 ];
 
-export const socialMedia = [
+/**
+ * Enlaces sociales. Se filtran los que aún no tienen URL real: un icono que
+ * lleva a `linkedin.com/in/tu-usuario` es peor que no mostrar el icono.
+ */
+type SocialLink = {
+  id: string;
+  Icon: typeof Github;
+  url: string;
+  name: string;
+};
+
+export const socialMedia: SocialLink[] = [
+  { id: "github", Icon: Github, url: site.github, name: "GitHub" },
+  ...(site.linkedin
+    ? [{ id: "linkedin", Icon: Linkedin, url: site.linkedin, name: "LinkedIn" }]
+    : []),
   {
-    id: 1,
-    Icon: Github, // Asegúrate de importar Github de lucide-react
-    url: "https://github.com/tu-usuario",
-    name: "GitHub",
-    color: "hover:text-primary",
-  },
-  {
-    id: 2,
-    Icon: Linkedin, // Asegúrate de importar Linkedin de lucide-react
-    url: "https://linkedin.com/in/tu-usuario",
-    name: "LinkedIn",
-    color: "hover:text-primary",
-  },
-  {
-    id: 3,
-    Icon: Mail, // Ya está importado
-    url: "mailto:tu@email.com",
+    id: "email",
+    Icon: Mail,
+    url: `mailto:${site.email}?subject=${encodeURIComponent("Colaboración o proyecto")}`,
     name: "Email",
-    color: "hover:text-primary",
-  },
-];
-
-export const technologies = [
-  {
-    id: 1,
-    category: "Frontend",
-    skills: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "Redux",
-      "GraphQL",
-    ],
-  },
-  {
-    id: 2,
-    category: "Backend",
-    skills: ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB"],
-  },
-  {
-    id: 3,
-    category: "DevOps",
-    skills: ["Docker", "AWS", "CI/CD", "Git", "Linux", "Nginx"],
-  },
-  {
-    id: 4,
-    category: "Tools",
-    skills: ["VS Code", "Postman", "Figma", "Jest", "GitHub", "Vercel"],
   },
 ];

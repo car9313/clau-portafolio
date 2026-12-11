@@ -1,63 +1,62 @@
 import { Send } from "lucide-react";
-import MagicButton from "./ui/magic-button";
+
 import SocialMediaIcons from "./SocialMediaIcons";
+import { Button } from "./ui/button";
 import { socialMedia } from "../data";
+import { site } from "@/data/site";
 
 const Footer = () => {
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Colaboración o proyecto")}`;
+
   return (
     <footer
       id="contact"
-      className="w-full bg-background border-t border-border"
+      aria-labelledby="contact-title"
+      className="w-full border-t border-border pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0"
     >
-      {/* CONTENIDO PRINCIPAL */}
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-10 md:grid-cols-2 items-start">
-          {/* TEXTO */}
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-2 md:items-start">
           <div>
-            <h2 className="text-3xl font-bold leading-tight">
-              Let&apos;s work together
+            <h2 id="contact-title" className="section-title">
+              Trabajemos <span className="text-primary">juntos</span>
             </h2>
-
-            <p className="mt-4 text-muted-foreground max-w-md">
-              ¿Tienes una idea, un producto o un reto técnico? Escríbeme y vemos
-              cómo convertirlo en una solución sólida, escalable y bien
+            <p className="section-description">
+              ¿Tienes una idea, un producto o un reto técnico? Escríbeme y
+              vemos cómo convertirlo en una solución sólida, escalable y bien
               diseñada.
+            </p>
+            <p className="mt-6 font-mono text-sm text-muted-foreground">
+              <a
+                href={mailto}
+                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                {site.email}
+              </a>
             </p>
           </div>
 
-          {/* CTA EMAIL */}
-          <div className="flex flex-col gap-4">
-            <p className="text-muted-foreground max-w-md">
-              Prefieres escribir directamente desde tu correo? Haz clic y se
-              abrirá tu cliente de email con el mensaje listo.
+          <div className="flex flex-col items-start gap-4">
+            <Button size="lg" asChild>
+              <a href={mailto}>
+                Envíame un email
+                <Send className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
+            <p className="max-w-md text-sm text-muted-foreground">
+              Se abrirá tu cliente de correo con el asunto listo. Respondo en
+              menos de un día hábil.
             </p>
-
-            <a
-              href="mailto:claudia@email.com?subject=Collaboration%20or%20Project"
-              className="transition-all duration-500 hover:-translate-y-2"
-            >
-              <MagicButton
-                title="Send me an email"
-                icon={<Send />}
-                position="right"
-              />
-            </a>
           </div>
         </div>
       </div>
 
-      {/* FOOTER INFERIOR */}
       <div className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 sm:px-6 md:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Claudia Alfonso Rodriguez
+            © {new Date().getFullYear()} {site.fullName}
           </p>
 
-          <SocialMediaIcons
-            socialMedia={socialMedia}
-            iconSize={22}
-            variant="elegant"
-          />
+          <SocialMediaIcons socialMedia={socialMedia} iconSize={20} />
         </div>
       </div>
     </footer>

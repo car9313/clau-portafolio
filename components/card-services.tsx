@@ -1,41 +1,50 @@
-import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 interface Props {
-    title: string;
-    des: string;
-    icon: React.ReactNode;
+  title: string;
+  description: string;
+  details: string[];
+  icon: ReactNode;
+  href: string;
 }
 
-const CardServices = ({ title, des, icon }: Props) => {
-    return (
-        <div className="w-full px-12 h-80 py-10 rounded-lg border-none shadow-xl flex items-center bg-linear-to-r from-indigo-300 dark:from-indigo-700 to-indigo-100 dark:to-indigo-950  group hover:bg-linear-to-b  transition-colors duration-100 group">
-            <div className="h-72 overflow-y-hidden">
-                <div className="flex h-full flex-col gap-10 translate-y-16 group-hover:translate-y-0 transition-transform duration-500">
-                    <div className="w-10 h-8 flex flex-col justify-between">
-                        {icon ? (
-                            <span className="text-5xl text-designColor ">{icon}</span>
-                        ) : (
-                            <>
-                                <span className="w-full h-0.5 rounded-lg dark:bg-designColor inline-flex"></span>
-                                <span className="w-full h-0.5 rounded-lg dark:bg-designColor inline-flex"></span>
-                                <span className="w-full h-0.5 rounded-lg dark:bg-designColor inline-flex"></span>
-                                <span className="w-full h-0.5 rounded-lg dark:bg-designColor inline-flex"></span>
-                            </>
-                        )}
-                    </div>
-                    <div className="flex flex-col gap-6">
-                        <h2 className="text-xl md:text-2xl font-titleFont font-bold dark:text-indigo-200 text-indigo-800">
-                            {title}
-                        </h2>
-                        <p className="base">{des}</p>
-                        <span className="text-2xl text-designColor">
-                            <ArrowRight />
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+/**
+ * Tarjeta de servicio con tokens del sistema. La versión anterior usaba
+ * clases inexistentes (`text-designColor`, `font-titleFont`) y gradientes
+ * indigo hardcodeados: ni se aplicaban ni pertenecían a la paleta.
+ * Cada tarjeta describe algo que sí se está haciendo (ver /proyectos).
+ */
+const CardServices = ({ title, description, details, icon, href }: Props) => {
+  return (
+    <a
+      href={href}
+      className="group flex flex-col rounded-lg border border-border bg-card p-6 transition-colors duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      <span className="flex size-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+        {icon}
+      </span>
+      <h3 className="mt-5 text-lg font-semibold text-card-foreground">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
+        {description}
+      </p>
+      <ul className="mt-4 space-y-1.5">
+        {details.map((item) => (
+          <li key={item} className="flex items-start gap-2 font-mono text-xs text-muted-foreground">
+            <span aria-hidden="true" className="mt-1 size-1 shrink-0 rounded-full bg-primary/70" />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-primary">
+        Hablemos de tu caso
+        <ArrowUpRight
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
+      </span>
+    </a>
+  );
 };
 
 export default CardServices;

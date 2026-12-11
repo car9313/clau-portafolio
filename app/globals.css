@@ -3,84 +3,106 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Sistema "Ingeniería de evidencia":
+ *  • Un solo acento (violeta) por tema; los colores crudos de Tailwind solo
+ *    existen en `project-meta.ts` y codifican ESTADO (completado, reto…),
+ *    nunca decoración.
+ *  • radios estrechos: el borde es estructura (expediente), no adorno.
+ *  • Los valores de texto pequeño cumplen 4.5:1 en ambos temas.
+ */
+
 :root {
-  --background: oklch(0.98 0.005 250);
-  --foreground: oklch(0.15 0.01 250);
+  --background: oklch(0.985 0.007 285);
+  --foreground: oklch(0.18 0.015 285);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 250);
+  --card-foreground: oklch(0.18 0.015 285);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 250);
-  --primary: oklch(57.907% 0.19572 282.102);
-  --purpe: oklch(61.743% 0.19562 299.174);
-  --blue: oklch(46.09% 0.25973 277.416);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.95 0.01 250);
-  --secondary-foreground: oklch(0.2 0.01 250);
-  --muted: oklch(0.94 0.01 250);
-  --muted-foreground: oklch(0.5 0.02 250);
-  --accent: oklch(0.55 0.15 200);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.01 250);
-  --input: oklch(0.9 0.01 250);
-  --ring: oklch(0.55 0.15 200);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --popover-foreground: oklch(0.18 0.015 285);
+  /* Violeta oscuro en claro: ~7:1 sobre el fondo, apto para texto pequeño. */
+  --primary: oklch(0.5 0.19 285);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.008 285);
+  --secondary-foreground: oklch(0.24 0.02 285);
+  --muted: oklch(0.95 0.008 285);
+  /* L 0.45 ⇒ ≥5:1 sobre el fondo claro (antes 0.5, límite). */
+  --muted-foreground: oklch(0.45 0.02 285);
+  --accent: oklch(0.95 0.02 285);
+  --accent-foreground: oklch(0.24 0.02 285);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.01 285);
+  --input: oklch(0.9 0.01 285);
+  --ring: oklch(0.5 0.19 285);
+  --radius: 0.375rem;
+
+  /*
+   * Profundidad del fondo (luz + grano, sin JS ni animación):
+   *  • --bg-glow: un solo charco de luz violeta anclado arriba — la "lámpara
+   *    sobre la mesa" donde se abren los expedientes.
+   *  • --bg-noise: grano de papel (feTurbulence en escala de grises) a opacidad
+   *    mínima; mata el plástico del color plano sin tocar el contraste.
+   * Se aplican como capas de `body` (ver @layer base), nunca como elementos
+   * hijos: un overlay en el DOM invitaría a crear contenedores que rompen
+   * position:sticky (ya pasó con overflow-hidden).
+   */
+  --bg-glow: radial-gradient(
+    1100px 560px at 50% -80px,
+    oklch(0.5 0.19 285 / 0.12),
+    transparent 70%
+  );
+  --bg-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
 }
 
 .dark {
-  --background: oklch(0.13 0.015 250);
-  --foreground: oklch(0.95 0.01 250);
-  --card: oklch(0.17 0.015 250);
-  --card-foreground: oklch(0.95 0.01 250);
-  --popover: oklch(0.17 0.015 250);
-  --popover-foreground: oklch(0.95 0.01 250);
-  --primary: oklch(57.907% 0.19572 282.102);
-  --purpe: oklch(61.743% 0.19562 299.174);
-  --blue: oklch(46.09% 0.25973 277.416);
-  --primary-foreground: oklch(0.1 0 0);
-  --secondary: oklch(0.22 0.015 250);
-  --secondary-foreground: oklch(0.9 0.01 250);
-  --muted: oklch(0.22 0.015 250);
-  --muted-foreground: oklch(0.6 0.02 250);
-  --accent: oklch(0.65 0.15 200);
-  --accent-foreground: oklch(0.1 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.25 0.015 250);
-  --input: oklch(0.25 0.015 250);
-  --ring: oklch(0.65 0.15 200);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.17 0.015 250);
-  --sidebar-foreground: oklch(0.95 0.01 250);
-  --sidebar-primary: oklch(0.65 0.15 200);
-  --sidebar-primary-foreground: oklch(0.1 0 0);
-  --sidebar-accent: oklch(0.22 0.015 250);
-  --sidebar-accent-foreground: oklch(0.9 0.01 250);
-  --sidebar-border: oklch(0.25 0.015 250);
-  --sidebar-ring: oklch(0.65 0.15 200);
+  /* 0.145 → 0.155: el base sube un punto para que el charco de luz tenga
+     rango hacia arriba; las superficies (card/popover) suben con él y la
+     separación bg→card se conserva. */
+  --background: oklch(0.16 0.022 285);
+  --foreground: oklch(0.95 0.008 285);
+  --card: oklch(0.195 0.015 285);
+  --card-foreground: oklch(0.95 0.008 285);
+  --popover: oklch(0.195 0.015 285);
+  --popover-foreground: oklch(0.95 0.008 285);
+  /* Violeta más claro en oscuro: ~6:1 sobre el fondo. */
+  --primary: oklch(0.68 0.17 285);
+  --primary-foreground: oklch(0.12 0.02 285);
+  --secondary: oklch(0.24 0.015 285);
+  --secondary-foreground: oklch(0.92 0.01 285);
+  --muted: oklch(0.24 0.015 285);
+  --muted-foreground: oklch(0.68 0.02 285);
+  --accent: oklch(0.26 0.03 285);
+  --accent-foreground: oklch(0.95 0.008 285);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.12 0 0);
+  --border: oklch(0.28 0.015 285);
+  --input: oklch(0.28 0.015 285);
+  --ring: oklch(0.68 0.17 285);
+
+  /* En oscuro el charco de luz sube (el base es más profundo) y el grano
+     también: sobre superficies oscuras la misma opacidad desaparece. */
+  --bg-glow: radial-gradient(
+    1400px 760px at 50% -60px,
+    oklch(0.68 0.17 285 / 0.24),
+    transparent 72%
+  );
+  --bg-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  /*
+   * Una sola declaración por familia: Inter (display + texto) y Roboto Mono
+   * (la firma: métricas, meta, datos verificables). Las anteriores duplicaban
+   * --font-sans/--font-mono con Geist, una fuente que no se carga en el
+   * proyecto. Las variables reales las inyecta `next/font/local` en layout.
+   */
+  --font-sans:
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    var(--font-roboto-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -100,47 +122,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-
-  --font-sans: var(
-    --font-inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif
-  );
-  --font-mono: var(
-    --font-roboto-mono,
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    "Liberation Mono",
-    "Courier New",
-    monospace
-  );
 }
 
 @layer base {
@@ -149,61 +135,94 @@
   }
 
   html {
-    scroll-behavior: smooth; /* ← Esto es clave */
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-background text-foreground scroll-smooth!;
-  }
-}
-@layer utilities {
-  .heading {
-    @apply font-bold text-4xl md:text-5xl text-center;
-  }
-
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 0.6s ease-out;
+    @apply text-foreground;
+    /*
+     * Capas, de arriba abajo: grano de papel → charco de luz → color base.
+     * El glow va `fixed` (anclado al viewport: la lámpara no se mueve al
+     * scrollear); el grano se repite en scroll natural, como papel real.
+     * `background-color` plano sigue existiendo para `color-scheme`, impresión
+     * y navegadores sin gradients (degradación elegante, nunca ilegible).
+     */
+    background-color: var(--background);
+    background-image: var(--bg-noise), var(--bg-glow);
+    background-repeat: repeat, no-repeat;
+    background-position:
+      0 0,
+      top center;
+    background-size:
+      160px 160px,
+      auto;
+    background-attachment: scroll, fixed;
   }
 
-  @keyframes fade-right-up {
-    from {
-      opacity: 0;
-      transform: translateX(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  .animate-fade-right-up {
-    animation: fade-right-up 0.6s ease-out;
+  ::selection {
+    @apply bg-primary/25;
   }
 }
 
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
+@layer components {
+  .section-container {
+    @apply relative mx-auto w-full max-w-6xl px-4 sm:px-6;
+    /* La barra flotante es fija: sin margen de scroll, el título de la sección
+       queda debajo de ella al saltar a un ancla (#projects, #skills, …). */
+    scroll-margin-top: 7rem;
   }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
+
+  /* Etiqueta de datos: la tipografía firma del sitio. Sentence case, sin
+     tracking artificioso: el mono ya la distingue. */
+  .data-label {
+    @apply font-mono text-sm text-muted-foreground;
+  }
+
+  .section-title {
+    @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+  }
+
+  .section-description {
+    @apply mt-3 max-w-2xl text-base text-muted-foreground text-pretty sm:text-lg;
   }
 }
-.section-container {
-  @apply min-h-screen relative w-full mx-auto max-w-6xl px-4 py-16;
+
+/* El footer también es destino de ancla (#contact). */
+footer#contact {
+  scroll-margin-top: 7rem;
+}
+
+/*
+ * Expedientes apilados: cada folio se fija bajo la cabecera y el siguiente se
+ * desliza por encima, como expedientes sobre una mesa. El offset superior por
+ * índice lo pone el componente (`style.top`), así el canto del folio tapado
+ * queda visible. Solo escritorio — en móvil la pila lucharía con la lectura —
+ * y nunca bajo prefers-reduced-motion: el apilado es movimiento ligado al
+ * scroll y sin él las tarjetas se muestran como lista normal.
+ */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .expediente-card {
+    position: sticky;
+  }
+}
+
+/*
+ * Accesibilidad: si la persona pide menos movimiento en su sistema, se anula
+ * el scroll suave y cualquier animación/transition CSS. Las animaciones de
+ * `motion` se gestionan con <MotionProvider reducedMotion="user"> y los
+ * componentes que animan atributos SVG (pathLength) consultan
+ * `useReducedMotion()` por su cuenta.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

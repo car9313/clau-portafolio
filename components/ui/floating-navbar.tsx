@@ -1,135 +1,224 @@
 "use client";
-import React, { JSX, useEffect, useState } from "react";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   motion,
-  AnimatePresence,
-  useScroll,
   useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
 } from "motion/react";
+import {
+  ArrowRight,
+  Briefcase,
+  FolderGit2,
+  Mail,
+  User,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "../theme-toggle";
-import { usePathname } from "next/navigation";
+import { ScrollProgress } from "./scroll-progress";
+import { MobileBottomNav } from "./mobile-bottom-nav";
+import { useActiveSection } from "@/lib/use-active-section";
+import { site } from "@/data/site";
+
+export type NavItem = { name: string; link: string; icon: LucideIcon };
+
+/**
+ * Cabecera FIJA, siempre visible — el port del patrón de tawa-landing que
+ * sustituye la auto-ocultación anterior: al esconderse al bajar dejaba el
+ * rail de progreso flotando con un hueco vacío (problema reportado, y más
+ * aún en los expedientes, que no tienen anchors propios).
+ *
+ *  • Elevación progresiva: `scrollY > 24` ⇒ sombra.
+ *  • Sección activa real (useActiveSection) con pastilla `layoutId` que se
+ *    desliza entre enlaces, no según el último hash.
+ *  • CTA "Hablemos" revelado solo cuando el hero sale del viewport; en
+ *    expedientes siempre visible. El hueco se reserva (opacity, no retiro
+ *    del nodo) para que el bloque derecho no salte.
+ *  • Móvil (< lg): sin hamburguesa — la navegación vive en la barra inferior
+ *    estilo amauta-web (`MobileBottomNav`).
+ *
+ * Nota de arquitectura: los items incluyen componentes (iconos) y las
+ * funciones no viajan de un servidor a un Client Component. `navItems` se
+ * recibe como prop desde el layout; para conservar los iconos sin romper la
+ * serialización, cada item llega como `{ name, link }` (datos) y el icono se
+ * resuelve aquí por posición (datos→UI), manteniendo data/index.ts serializable.
+ */
+/**
+ * Icono por sección: los nombres de ancla son estables, así que la lista
+ * puede viajar como datos serializables desde el layout (server) y el
+ * componente (function) se resuelve aquí, en cliente.
+ */
+const ICONS: Record<string, LucideIcon> = {
+  "#projects": FolderGit2,
+  "#skills": Wrench,
+  "#services": Briefcase,
+  "#about": User,
+  "#contact": Mail,
+};
+
+const iconFor = (link: string): LucideIcon => ICONS[link] ?? ArrowRight;
 
 export const FloatingNav = ({
   navItems,
   className,
 }: {
-  navItems: {
-    name: string;
-    link: string;
-    icon?: JSX.Element;
-  }[];
+  navItems: readonly { name: string; link: string }[];
   className?: string;
 }) => {
-  const { scrollYProgress } = useScroll();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const onHome = pathname === "/";
+  const reduced = useReducedMotion() === true;
 
-  const [visible, setVisible] = useState(false);
-  // estado que fuerza re-render cuando cambia hash o pathname
-  const [, setTick] = useState(0);
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
 
-  useMotionValueEvent(scrollYProgress, "change", (current) => {
-    if (typeof current === "number") {
-      const direction = current - scrollYProgress.getPrevious()!;
-      if (scrollYProgress.get() < 0.05) {
-        setVisible(false);
-      } else {
-        setVisible(direction < 0);
-      }
-    }
+  const sectionIds = useMemo(
+    () => navItems.map((item) => item.link.replace(/^#/, "")),
+    [navItems],
+  );
+  const activeSection = useActiveSection(sectionIds);
+  // En un expediente no hay secciones propias: la nav "pertenece" a Proyectos.
+  const activeId = onHome ? activeSection : "projects";
+
+  useMotionValueEvent(scrollY, "change", (value) => {
+    setScrolled(value > 24);
   });
 
+  // CTA progresivo: fuera de la home se muestra siempre (derivado, no estado);
+  // en la home, cuando el hero sale del viewport lo decide el observer.
+  const pastHero = !onHome || !heroVisible;
+
   useEffect(() => {
-    // re-render cuando cambia pathname (Next) o hash (anclas)
-    const onHash = () => setTick((t) => t + 1);
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+    if (!onHome) return;
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { rootMargin: "-72px 0px 0px 0px" },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [onHome]);
 
-  // helper: determina si el navItem está activo
-  const isActiveLink = (link: string) => {
-    if (typeof window === "undefined") return false;
-    const currentPath = pathname ?? "/";
-    const currentHash = window.location.hash || "";
+  const href = (link: string) => (onHome ? link : `/${link}`);
 
-    // Caso 1: solo hash, p.e. "#about"
-    if (link.startsWith("#")) {
-      return currentHash === link;
-    }
+  // Datos (props) + UI (iconos) → items completos para la barra inferior.
+  const resolvedItems = useMemo(
+    () => navItems.map((item) => ({ ...item, icon: iconFor(item.link) })),
+    [navItems],
+  );
 
-    // Caso 2: ruta con hash, p.e. "/#about" o "/ruta#sect"
-    if (link.includes("#")) {
-      const [targetPath, targetHash] = link.split("#");
-      const normalizedTargetHash = `#${targetHash ?? ""}`;
-      return (
-        (targetPath === "" || targetPath === currentPath) &&
-        normalizedTargetHash === currentHash
-      );
-    }
-
-    // Caso 3: ruta normal p.e. "/about"
-    return link === currentPath;
-  };
+  const entrance = reduced
+    ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
+    : { initial: { y: -40, opacity: 0 }, animate: { y: 0, opacity: 1 } };
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        initial={{
-          opacity: 1,
-          y: -100,
-        }}
-        animate={{
-          y: visible ? 0 : -100,
-          opacity: visible ? 1 : 0,
-        }}
-        transition={{
-          duration: 0.2,
-        }}
+    <>
+      <header
         className={cn(
-          "flex max-w-fit fixed top-10 inset-x-0 mx-auto border border-transparent rounded-full dark:bg-black bg-white shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-5000 pr-2 pl-8 py-2 items-center justify-center space-x-4",
+          "fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md",
+          "transition-shadow duration-300",
+          scrolled && "shadow-lg shadow-black/10 dark:shadow-black/40",
           className,
         )}
       >
-        {navItems.map(
-          (
-            navItem: { name: string; link: string; icon?: JSX.Element },
-            idx: number,
-          ) => {
-            const active = isActiveLink(navItem.link);
-            return (
-              <a
-                key={`link=${idx}`}
-                href={navItem.link}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative flex items-center space-x-1 text-neutral-800 dark:text-neutral-50",
-                  // hover states
-                  "hover:text-neutral-500 dark:hover:text-neutral-300",
-                  // divider spacing (if needed)
-                  "px-3 py-2 rounded-md",
-                )}
-                // mejora UX al hacer focus keyboard
-                style={{ WebkitTapHighlightColor: "transparent" }}
-              >
-                <span className="block sm:hidden">{navItem.icon}</span>
+        <motion.nav
+          {...entrance}
+          transition={
+            reduced ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+          }
+          aria-label="Navegación principal"
+          className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+        >
+          <Link
+            href="/"
+            className="shrink-0 rounded-sm font-mono text-sm font-semibold text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            aria-label={`${site.name} — inicio`}
+          >
+            {site.name.toLowerCase()}
+          </Link>
 
-                <span
-                  className={cn(
-                    "hidden sm:block text-sm",
-                    // subrayado visual: usamos decoration para que sea accesible
-                    active
-                      ? "underline decoration-2 underline-offset-4 decoration-primary"
-                      : "no-underline",
-                  )}
-                >
-                  {navItem.name}
-                </span>
-              </a>
-            );
-          },
-        )}
-        <ThemeToggle />
-      </motion.div>
-    </AnimatePresence>
+          {/* Escritorio: enlaces con indicador deslizante */}
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => {
+              const section = item.link.replace(/^#/, "");
+              const active = activeId === section;
+              return (
+                <li key={item.link}>
+                  <Link
+                    href={href(item.link)}
+                    aria-current={active ? "true" : undefined}
+                    className={cn(
+                      "relative inline-flex items-center rounded-md px-3 py-2 text-sm transition-colors duration-200",
+                      "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                      active
+                        ? "font-medium text-primary"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {item.name}
+                    {active && (
+                      <motion.span
+                        layoutId="activeNavIndicator"
+                        className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary"
+                        transition={{
+                          duration: reduced ? 0 : 0.3,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                      />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Escritorio: CTA progresivo + tema */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <Link
+              href={href("#contact")}
+              aria-hidden={!pastHero}
+              tabIndex={pastHero ? undefined : -1}
+              className={cn(
+                "group inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground",
+                "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-primary/90",
+                "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                pastHero
+                  ? "translate-x-0 opacity-100"
+                  : "pointer-events-none -translate-x-3 opacity-0",
+              )}
+            >
+              Hablemos
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+            <ThemeToggle />
+          </div>
+
+          {/* Móvil/tablet: solo el toggle — la navegación es la barra inferior */}
+          <div className="flex items-center lg:hidden">
+            <ThemeToggle />
+          </div>
+        </motion.nav>
+
+        {/* Hijo DIRECTO del header, no del nav (max-w-6xl): el riel de
+            progreso debe medir el viewport entero, 0→100% reales. */}
+        <ScrollProgress />
+      </header>
+
+      <MobileBottomNav
+        navItems={resolvedItems}
+        activeId={activeId}
+        hrefFor={href}
+      />
+    </>
   );
 };
