@@ -12,20 +12,20 @@ export const projects: Project[] = [
     id: "ai-competency-map",
     title: "AI Competency Map",
     description:
-      "Mapa de competencias de AI Engineering donde el progreso se deriva de la evidencia: 39 competencias con prerrequisitos y un motor de repaso espaciado, sin backend ni cuentas.",
+      "Mapa de competencias de AI Engineering donde el progreso se deriva de la evidencia: 53 competencias con prerrequisitos y un motor de repaso espaciado, sin backend ni cuentas.",
     fullDescription:
-      "Herramienta de aprendizaje para desarrolladores que necesitan construir con IA y no tienen un mapa mental del campo. Une un grafo de 39 competencias ordenado por prerrequisitos con un motor de evaluación que calcula qué sabes y cuándo repasarlo: una competencia no guarda estado, se proyecta desde un registro append-only de intentos. El resultado es una exportación estática de 85 páginas, sin backend, sin cuentas y sin claves de API, con coste de infraestructura cero.",
+      "Herramienta de aprendizaje para desarrolladores que necesitan construir con IA y no tienen un mapa mental del campo. Une un grafo de 53 competencias ordenado por prerrequisitos con un motor de evaluación que calcula qué sabes y cuándo repasarlo: una competencia no guarda estado, se proyecta desde un registro append-only de intentos. El resultado es una exportación estática de 118 páginas, sin backend, sin cuentas y sin claves de API, con coste de infraestructura cero.",
     year: 2026,
     role: "Producto, diseño y desarrollo",
     duration: "Fases 1–3, 2 días",
     impact: [
-      "39 competencias y 156 ítems publicados, con justificación por cada distractor",
-      "186 tests y 6 gates de CI: tipos, lint, tests, contenido, build y accesibilidad",
-      "85 páginas estáticas exportadas con coste de infraestructura cero",
+      "53 competencias y 426 ítems publicados, con justificación por cada distractor",
+      "231 tests en 24 archivos y 6 gates de CI: tipos, lint, tests, contenido, build y accesibilidad",
+      "118 páginas estáticas exportadas con coste de infraestructura cero",
       "16 problemas de accesibilidad corregidos, detectados con axe en navegador real",
     ],
     features: [
-      "Grafo de 39 competencias ordenado por prerrequisitos",
+      "Grafo de 53 competencias ordenado por prerrequisitos",
       "Motor de repaso espaciado con eje de confianza",
       "Evaluación ítem a ítem: una competencia no se marca, se demuestra",
       "Linter de contenido R1–R7 que rompe el build si falta una lección o un ítem",
@@ -42,12 +42,42 @@ export const projects: Project[] = [
       { name: "Playwright", category: "tools" },
       { name: "GitHub Actions", category: "tools" },
     ],
+    stack: {
+      lanes: [
+        {
+          label: "Interfaz",
+          chips: [
+            { name: "Next.js", note: "exportación estática" },
+            { name: "React" },
+            { name: "TypeScript" },
+            { name: "Tailwind CSS" },
+          ],
+        },
+        {
+          label: "Verificación y publicación",
+          chips: [
+            { name: "Zod", note: "valida las 53 competencias" },
+            { name: "Vitest", note: "231 tests" },
+            { name: "Playwright", note: "axe en navegador real" },
+            { name: "GitHub Actions", note: "6 gates de CI" },
+          ],
+        },
+      ],
+      links: [
+        {
+          label:
+            "El linter R1–R7 revisa el contenido y rompe el build si falta una lección o un ítem",
+        },
+      ],
+      note: "Se exporta como 118 páginas estáticas: sin backend, sin cuentas y sin claves de API.",
+    },
     images: [
       "/projects/ai-competency-map/mapa.png",
       "/projects/ai-competency-map/competencia.png",
       "/projects/ai-competency-map/hoy.png",
     ],
     githubUrl: "https://github.com/car9313/ai-competency-map",
+    demoUrl: "https://ai-competency-map.vercel.app",
     status: "completed",
     context: "open-source",
     challenges: [
@@ -100,6 +130,44 @@ export const projects: Project[] = [
       { name: "MSW", category: "tools" },
       { name: "Zod", category: "tools" },
     ],
+    stack: {
+      lanes: [
+        {
+          label: "Interfaz",
+          chips: [
+            { name: "React" },
+            { name: "TypeScript" },
+            { name: "TanStack Query", note: "caché del servidor" },
+            { name: "Tailwind CSS" },
+          ],
+        },
+        {
+          label: "Datos",
+          chips: [
+            { name: "API pública de países" },
+            { name: "Zod", note: "valida los contratos" },
+            { name: "MSW", note: "intercepta en la demo" },
+          ],
+        },
+        {
+          label: "Verificación y build",
+          chips: [
+            { name: "Vitest", note: "178 unitarias e integración" },
+            { name: "Playwright", note: "12 e2e en navegador real" },
+            { name: "Vite", note: "presupuesto de 184 KB gzip" },
+          ],
+        },
+      ],
+      links: [
+        { label: "TanStack Query pide y cachea", marks: ["TanStack Query"] },
+        {
+          label:
+            "Vitest y Playwright prueban contra esos mismos contratos",
+          marks: ["Vitest", "Playwright"],
+        },
+      ],
+      note: "En la demo, MSW responde con los 249 países exportados del API real como fixtures: los mismos datos, sin red y sin inventar nada.",
+    },
     images: [
       "/projects/dashboard-react/listado.png",
       "/projects/dashboard-react/inicio.png",
@@ -155,12 +223,55 @@ export const projects: Project[] = [
       { name: "Shiki", category: "tools" },
       { name: "pnpm", category: "tools" },
     ],
+    stack: {
+      lanes: [
+        {
+          label: "Interfaz",
+          chips: [
+            { name: "Next.js", note: "SSG completo" },
+            { name: "React" },
+            { name: "TypeScript" },
+            { name: "Tailwind CSS" },
+            { name: "Framer Motion", note: "entrada de las tarjetas" },
+          ],
+        },
+        {
+          label: "Contenido",
+          chips: [
+            { name: "Markdown", note: "frontmatter + cuerpo" },
+            { name: "Zod", note: "valida el frontmatter" },
+            { name: "Shiki", note: "resalta el código" },
+          ],
+        },
+        {
+          label: "Verificación",
+          chips: [
+            { name: "Vitest", note: "112 pruebas en 10 archivos" },
+            { name: "pnpm" },
+          ],
+        },
+      ],
+      links: [
+        {
+          label:
+            "Cada post pasa por Zod antes de existir: sin categoría válida no hay post",
+          marks: ["Zod"],
+        },
+        {
+          label:
+            "Vitest cubre frontmatter, markdown, RSS, sitemap, imágenes, tema y cuadrícula",
+          marks: ["Vitest"],
+        },
+      ],
+      note: "Cien por ciento SSG: sitemap, RSS y robots se generan desde el mismo data layer que la UI.",
+    },
     images: [
       "/projects/claudia-blog/portada.png",
       "/projects/claudia-blog/articulo.png",
       "/projects/claudia-blog/busqueda.png",
     ],
     githubUrl: "https://github.com/car9313/claudia-blog",
+    demoUrl: "https://claudia-blog.vercel.app",
     status: "in-development",
     context: "personal",
     challenges: [

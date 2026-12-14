@@ -23,9 +23,9 @@ export const timelineEntries: TimelineEntry[] = [
     year: 2026,
     title: "Publica AI Competency Map",
     description:
-      "Mapa de 39 competencias de AI Engineering con repaso espaciado, sin backend ni cuentas.",
+      "Mapa de 53 competencias de AI Engineering con repaso espaciado, sin backend ni cuentas.",
     details:
-      "186 pruebas, 6 gates de CI, auditoría de accesibilidad con axe integrada y 85 páginas estáticas exportadas con coste de infraestructura cero.",
+      "231 pruebas, 6 gates de CI, auditoría de accesibilidad con axe integrada y 118 páginas estáticas exportadas con coste de infraestructura cero.",
     href: "/proyectos/ai-competency-map",
   },
   {

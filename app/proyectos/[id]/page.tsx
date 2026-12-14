@@ -11,14 +11,10 @@ import {
 } from "lucide-react";
 
 import { ProjectGallery } from "@/components/project-gallery";
+import { ProjectStack } from "@/components/project-stack";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import {
-  contextConfig,
-  statusConfig,
-  techCategoryConfig,
-  techCategoryOrder,
-} from "@/lib/project-meta";
+import { contextConfig, statusConfig } from "@/lib/project-meta";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -108,7 +104,7 @@ export default async function ProjectPage({
           <section aria-labelledby="impacto-title" className="mt-12">
             <h2
               id="impacto-title"
-              className="font-mono text-sm font-semibold text-muted-foreground"
+              className="folio-title"
             >
               Impacto verificado
             </h2>
@@ -128,7 +124,7 @@ export default async function ProjectPage({
         <section aria-labelledby="caracteristicas-title" className="mt-12">
           <h2
             id="caracteristicas-title"
-            className="font-mono text-sm font-semibold text-muted-foreground"
+            className="folio-title"
           >
             Características
           </h2>
@@ -146,7 +142,7 @@ export default async function ProjectPage({
           <section aria-labelledby="retos-title" className="mt-12">
             <h2
               id="retos-title"
-              className="font-mono text-sm font-semibold text-muted-foreground"
+              className="folio-title"
             >
               Retos superados
             </h2>
@@ -165,7 +161,7 @@ export default async function ProjectPage({
           <section aria-labelledby="aprendizajes-title" className="mt-12">
             <h2
               id="aprendizajes-title"
-              className="font-mono text-sm font-semibold text-muted-foreground"
+              className="folio-title"
             >
               Aprendizajes
             </h2>
@@ -187,39 +183,11 @@ export default async function ProjectPage({
         <section aria-labelledby="stack-title" className="mt-12">
           <h2
             id="stack-title"
-            className="font-mono text-sm font-semibold text-muted-foreground"
+            className="folio-title"
           >
             Stack tecnológico
           </h2>
-          <div className="mt-4 space-y-4">
-            {techCategoryOrder.map((category) => {
-              const techs = project.technologies.filter(
-                (tech) => tech.category === category,
-              );
-              if (techs.length === 0) return null;
-              const config = techCategoryConfig[category];
-              return (
-                <div key={category} className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={cn(
-                      "w-32 shrink-0 rounded-full px-2.5 py-0.5 text-center font-mono text-xs",
-                      config.className,
-                    )}
-                  >
-                    {config.label}
-                  </span>
-                  {techs.map((tech) => (
-                    <span
-                      key={tech.name}
-                      className="rounded-full border border-border px-2.5 py-0.5 text-xs text-secondary-foreground"
-                    >
-                      {tech.name}
-                    </span>
-                  ))}
-                </div>
-              );
-            })}
-          </div>
+          <ProjectStack stack={project.stack} />
         </section>
 
         <footer className="mt-12 border-t border-border pt-8">

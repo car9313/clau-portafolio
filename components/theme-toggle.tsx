@@ -25,7 +25,6 @@ export function ThemeToggle() {
   );
 
   const isDark = resolvedTheme === "dark";
-
   return (
     <Button
       variant="ghost"
@@ -36,12 +35,14 @@ export function ThemeToggle() {
       }
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      {mounted &&
-        (isDark ? (
-          <Sun className="size-5 text-primary" aria-hidden="true" />
-        ) : (
-          <Moon className="size-5 text-primary" aria-hidden="true" />
-        ))}
+      {/*
+       * Los dos íconos se renderizan siempre y decide el CSS
+       * (`dark:` responde a la clase que pone next-themes). Así el primer
+       * paint ya muestra el ícono correcto, sin botón vacío, sin salto de
+       * layout y sin depender de `mounted`.
+       */}
+      <Moon className="size-5 text-primary dark:hidden" aria-hidden="true" />
+      <Sun className="hidden size-5 text-primary dark:block" aria-hidden="true" />
     </Button>
   );
 }

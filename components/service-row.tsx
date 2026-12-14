@@ -26,7 +26,7 @@ const ServiceRow = ({ title, summary, audience, deliverable, icon }: Props) => {
           >
             {icon}
           </span>
-          <h3 className="text-lg font-semibold tracking-tight text-foreground">
+          <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {title}
           </h3>
         </div>

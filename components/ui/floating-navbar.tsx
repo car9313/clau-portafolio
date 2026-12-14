@@ -122,8 +122,16 @@ export const FloatingNav = ({
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md",
-          "transition-shadow duration-300",
+          /*
+           * Sin borde ni fondo hasta que hay scroll: con `bg-background/85`
+           * sobre el glow del body, la barra quedaba como una banda de otra
+           * luminosidad con borde duro a 64px (se notaba sobre todo en oscuro).
+           * A partir del primer scroll sí necesita superficie propia.
+           */
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+          scrolled
+            ? "border-border bg-background/85 backdrop-blur-md"
+            : "border-transparent bg-transparent",
           scrolled && "shadow-lg shadow-black/10 dark:shadow-black/40",
           className,
         )}
