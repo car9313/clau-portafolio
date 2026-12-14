@@ -49,7 +49,7 @@ export const site = {
  * se inventan. Si el proyecto cambia, se actualiza aquí.
  */
 export const heroMetrics = [
-  { value: 488, label: "pruebas automatizadas", source: "186 + 178 + 12 e2e + 112 en los tres proyectos" },
+  { value: 533, label: "pruebas automatizadas", source: "231 + 178 + 12 e2e + 112 en los tres proyectos" },
   { value: 249, label: "países con datos reales", source: "Dashboard React" },
   { value: 14, label: "artículos publicados", source: "DevBlog" },
   { value: 0, label: "datos inventados", source: "política del portafolio" },

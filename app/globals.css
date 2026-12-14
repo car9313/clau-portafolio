@@ -205,11 +205,33 @@
   .section-description {
     @apply mt-3 max-w-2xl text-base text-muted-foreground text-pretty sm:text-lg;
   }
+
+  /*
+   * Título de sección dentro de un expediente. Antes era mono de 14px en
+   * muted: más chico que el cuerpo de 16px de su propio bloque, así que se
+   * leía como etiqueta y no como título. Ahora usa la tipografía de display
+   * del sitio y una regla de sección arriba — el corte de folio, sin correr
+   * el texto de su margen izquierdo.
+   */
+  .folio-title {
+    @apply border-t border-border pt-4 text-lg font-bold tracking-tight text-foreground sm:text-xl;
+  }
 }
 
 /* El footer también es destino de ancla (#contact). */
 footer#contact {
   scroll-margin-top: 7rem;
+}
+
+/*
+ * Los nodos del grafo son botones dentro de un SVG y llevaban `outline-none`:
+ * eran el único control del sitio sin foco visible por teclado. `outline`
+ * sobre el grupo da un anillo sin tocar el dibujo. Va sin `@layer` a
+ * propósito, para ganarle a la utilidad `outline-none`.
+ */
+[data-node-id]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 /*

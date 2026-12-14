@@ -68,7 +68,7 @@ export default async function OpengraphImage() {
               color: "#9d97ab",
             }}
           >
-            <span style={{ display: "flex" }}>488 pruebas</span>
+            <span style={{ display: "flex" }}>533 pruebas</span>
             <span style={{ display: "flex" }}>6 gates de CI</span>
             <span style={{ display: "flex" }}>249 países reales</span>
           </div>

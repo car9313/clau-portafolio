@@ -18,6 +18,35 @@ export interface TechWithCategory {
   category: TechCategory;
 }
 
+/** Pieza del mapa de stack: la tecnología y, si aporta, su papel en ese proyecto. */
+export interface StackChip {
+  name: string;
+  note?: string;
+}
+
+export interface StackLane {
+  label: string;
+  chips: StackChip[];
+}
+
+/** Rótulo de la flecha que baja de un carril al siguiente. */
+export interface StackLink {
+  label: string;
+  /** Nombres de tecnología que se resaltan dentro del rótulo. */
+  marks?: string[];
+}
+
+/**
+ * Mapa de arquitectura del expediente: carriles con sus piezas y una flecha
+ * rotulada entre carril y carril. Es el único lugar donde las relaciones
+ * entre tecnologías son información y no adorno.
+ */
+export interface ProjectStack {
+  lanes: StackLane[];
+  links: StackLink[];
+  note?: string;
+}
+
 export interface Project {
   /** Identificador estable; se usa como `key` de React. */
   id: string;
@@ -36,6 +65,7 @@ export interface Project {
   impact: string[];
   features: string[];
   technologies: TechWithCategory[];
+  stack: ProjectStack;
   images: string[];
   /** Sin URL no se pinta el botón de GitHub. */
   githubUrl?: string;

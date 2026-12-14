@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ExternalLink, Github } from "lucide-react";
+import { ChevronRight, ExternalLink, Github, MonitorPlay } from "lucide-react";
 
 import { ProjectImage } from "@/components/project-image";
 import { cn } from "@/lib/utils";
@@ -134,6 +134,18 @@ export function ProjectRow({
                 <Github className="size-4" aria-hidden="true" />
                 Código
                 <ExternalLink className="size-3" aria-hidden="true" />
+                <span className="sr-only">(abre en una pestaña nueva)</span>
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <MonitorPlay className="size-4" aria-hidden="true" />
+                Demo
                 <span className="sr-only">(abre en una pestaña nueva)</span>
               </a>
             )}

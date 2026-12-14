@@ -1,31 +1,36 @@
 import {
-  Code2,
-  Server,
-  Database,
-  FileCode,
-  Palette,
-  Globe,
-  Cpu,
-  Layers,
-  GitBranch,
-  Container,
-  Figma,
+  Atom,
+  Binary,
   Box,
-  Terminal,
+  Boxes,
   Braces,
-  FileJson,
-  Workflow,
   Cloud,
+  CloudCog,
+  Container,
+  Cpu,
+  Database,
+  Figma,
+  FileCode,
+  FileJson,
+  GitBranch,
+  Globe,
+  Layers,
+  Palette,
+  Server,
   Smartphone,
+  SquareCode,
+  Terminal,
+  Triangle,
+  Workflow,
 } from "lucide-react";
 import { SkillCategory } from "../components/skills/skill-category";
 import { ToolGrid } from "../components/skills/tool-grid";
 import SectionTitle from "../components/section-title";
 
 const frontendSkills = [
-  { name: "React", icon: <Code2 /> },
+  { name: "React", icon: <Atom /> },
   { name: "Next.js", icon: <Layers /> },
-  { name: "Vue.js", icon: <Layers /> },
+  { name: "Vue.js", icon: <Triangle /> },
   { name: "HTML5 / CSS3", icon: <FileCode /> },
   { name: "JavaScript / TypeScript", icon: <Braces /> },
   { name: "Tailwind CSS", icon: <Palette /> },
@@ -33,7 +38,7 @@ const frontendSkills = [
 
 const backendSkills = [
   { name: "Node.js", icon: <Server /> },
-  { name: "Python", icon: <Terminal /> },
+  { name: "Python", icon: <Binary /> },
   { name: "REST APIs", icon: <Cloud /> },
   { name: "GraphQL", icon: <Workflow /> },
 ];
@@ -47,13 +52,13 @@ const databaseSkills = [
 const tools = [
   { name: "Git", icon: <GitBranch /> },
   { name: "Docker", icon: <Container /> },
-  { name: "VS Code", icon: <Code2 /> },
+  { name: "VS Code", icon: <SquareCode /> },
   { name: "Figma", icon: <Figma /> },
   { name: "Terminal", icon: <Terminal /> },
   { name: "npm", icon: <Box /> },
   { name: "Vercel", icon: <Globe /> },
-  { name: "AWS", icon: <Cloud /> },
-  { name: "Webpack", icon: <Workflow /> },
+  { name: "AWS", icon: <CloudCog /> },
+  { name: "Webpack", icon: <Boxes /> },
   { name: "Mobile", icon: <Smartphone /> },
 ];
 
@@ -71,7 +76,7 @@ export default function Skills() {
         description="Tecnologías y herramientas con las que están construidos los expedientes publicados."
       />
 
-      <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-8 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
         <SkillCategory
           title="Frontend"
           description="Interfaces de usuario modernas"

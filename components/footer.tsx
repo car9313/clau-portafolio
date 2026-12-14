@@ -18,7 +18,7 @@ const Footer = () => {
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
           <div>
             <h2 id="contact-title" className="section-title">
-              Trabajemos <span className="text-primary">juntos</span>
+              Trabajemos juntos
             </h2>
             <p className="section-description">
               ¿Tienes una idea, un producto o un reto técnico? Escríbeme y
