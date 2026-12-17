@@ -59,15 +59,6 @@ const Services = () => {
       aria-labelledby="services-title"
       className="band-invert relative scroll-mt-28 border-y border-border py-16 sm:py-24"
     >
-      {/* Folio de agua: textura editorial, fuera del árbol accesible. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-3 top-4 select-none font-display text-[10rem] leading-none sm:right-10 sm:text-[16rem]"
-        style={{ color: "var(--foreground)", opacity: 0.05 }}
-      >
-        03
-      </span>
-
       <div className="section-container">
         <SectionTitle
           id="services-title"
