@@ -1,10 +1,14 @@
 /**
  * Sistema de movimiento "evidencia". Reglas del presupuesto:
- *  • Máximo 1 elemento en movimiento continuo por pantalla.
- *  • Los reveals que responden al scroll son pequeños y una sola vez
- *    (`once: true`): nada de fade-and-slide repetido en cada tarjeta.
+ *  • Máximo 1 elemento en movimiento continuo por pantalla (el grafo).
+ *  • Los reveals que responden al scroll son pequeños y una sola vez:
+ *    `components/ui/reveal.tsx` los arma solo tras montar y fuera de pantalla
+ *    (el HTML sale visible; sin JS nada se oculta), y `app/globals.css`
+ *    define las duraciones/offsets (`.reveal`, `.hero-word`, `.enter-up`).
+ *    Nada de fade-and-slide repetido ni stagger en el índice de proyectos.
  *  • reduced-motion se respeta en tres capas: MotionProvider
- *    (transformaciones), este archivo (duraciones 0) y CSS global (transiciones).
+ *    (transformaciones), este archivo (duraciones 0) y CSS global
+ *    (transiciones y animaciones anuladas, incluidos delays).
  */
 
 /** Curva firma: entrada rápida, asentamiento suave (tipo expo.out). */

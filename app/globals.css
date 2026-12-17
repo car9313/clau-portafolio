@@ -310,11 +310,129 @@ footer#contact {
 }
 
 /*
+ * Movimiento editorial (presupuesto en `lib/motion.ts`).
+ *
+ *  • .reveal — reveal de una sola pasada al entrar en viewport. El contenido
+ *    nace visible; `components/ui/reveal.tsx` lo "arma" solo tras montar y
+ *    fuera de pantalla, así sin JS nada queda oculto. `--reveal-y`,
+ *    `--reveal-blur` y `--reveal-delay` llegan por estilo inline.
+ *  • .hero-word / .hero-accent — entrada del titular del hero palabra a
+ *    palabra (subida corta + desenfoque leve) y barrido del subrayado de
+ *    "comprobar". Corre en CSS puro: funciona sin JavaScript.
+ *  • .enter-up — acompañamiento corto para eyebrow, descripción y CTAs.
+ *  • La regla del eyebrow se dibuja cuando su Reveal entra en viewport.
+ */
+.reveal {
+  --reveal-duration: 560ms;
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-armed {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 14px), 0);
+  filter: blur(var(--reveal-blur, 0px));
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease),
+    transform 640ms var(--reveal-ease),
+    filter 640ms var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-armed.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+.reveal .eyebrow::before {
+  transform-origin: left center;
+  transition:
+    transform 560ms var(--reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 240ms linear;
+}
+
+.reveal.is-armed .eyebrow::before {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.reveal.is-armed.is-visible .eyebrow::before {
+  transform: scaleX(1);
+  opacity: 0.6;
+}
+
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+    filter: blur(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes accent-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-word {
+  display: inline-block;
+  animation: word-rise 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--word-index, 0) * 55ms + 120ms);
+}
+
+.hero-accent {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+}
+
+.hero-accent::after {
+  content: "";
+  position: absolute;
+  left: -0.03em;
+  right: -0.03em;
+  bottom: 0.03em;
+  height: 0.085em;
+  z-index: -1;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.28;
+  transform-origin: left center;
+  animation: accent-sweep 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 1000ms;
+}
+
+.enter-up {
+  animation: enter-up 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/*
  * Accesibilidad: si la persona pide menos movimiento en su sistema, se anula
- * el scroll suave y cualquier animación/transition CSS. Las animaciones de
- * `motion` se gestionan con <MotionProvider reducedMotion="user"> y los
- * componentes que animan atributos SVG (pathLength) consultan
- * `useReducedMotion()` por su cuenta.
+ * el scroll suave y cualquier animación/transition CSS (incluidos delays).
+ * Las animaciones de `motion` se gestionan con
+ * <MotionProvider reducedMotion="user"> y los componentes que animan
+ * atributos SVG (pathLength) consultan `useReducedMotion()` por su cuenta.
  */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -325,7 +443,27 @@ footer#contact {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .reveal.is-armed {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .reveal.is-armed .eyebrow::before {
+    opacity: 0.6 !important;
+    transform: none !important;
+  }
+
+  .hero-word,
+  .hero-accent::after,
+  .enter-up {
+    animation: none !important;
   }
 }

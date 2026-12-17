@@ -2,6 +2,7 @@ import { Code2, Gauge, ShieldCheck } from "lucide-react";
 import ServiceRow from "../components/service-row";
 import SectionTitle from "../components/section-title";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/data/site";
 
 /**
@@ -78,11 +79,17 @@ const Services = () => {
 
         <div className="border-b border-border">
           {services.map((service, index) => (
-            <ServiceRow key={service.title} index={index + 1} {...service} />
+            <Reveal key={service.title} delay={index * 70} y={14}>
+              <ServiceRow index={index + 1} {...service} />
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal
+          delay={80}
+          y={10}
+          className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between"
+        >
           <p className="max-w-md text-sm text-muted-foreground text-pretty">
             ¿Tu caso no encaja en ninguna fila? Cuéntamelo igual: se empieza
             igual que un expediente, por lo que ya existe.
@@ -90,7 +97,7 @@ const Services = () => {
           <Button asChild>
             <a href={mailto}>Hablemos de tu proyecto</a>
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/reveal";
 
 interface SectionTitleProps {
   titlePart1: string;
@@ -20,6 +21,10 @@ interface SectionTitleProps {
  * `titlePart2` se conserva como prop (cuatro consumidores + el `h2` del
  * footer) y se pinta en cursiva: el contraste es tipográfico, no de color —
  * el violeta queda para la palabra "comprobar" del h1 y para las acciones.
+ *
+ * Movimiento: eyebrow → título → descripción entran en cascada corta al
+ * entrar en viewport, una sola vez (`Reveal`). El HTML sale visible; sin JS
+ * o con reduced-motion se ve todo directo.
  */
 const SectionTitle: React.FC<SectionTitleProps> = ({
   titlePart1,
@@ -31,11 +36,19 @@ const SectionTitle: React.FC<SectionTitleProps> = ({
 }) => {
   return (
     <div className={cn("mb-10 sm:mb-14", className)}>
-      {eyebrow && <p className="eyebrow mb-4 sm:mb-5">{eyebrow}</p>}
-      <h2 id={id} className="section-title">
-        {titlePart1} <span className="italic">{titlePart2}</span>
-      </h2>
-      <p className="section-description">{description}</p>
+      {eyebrow && (
+        <Reveal className="mb-4 sm:mb-5" delay={0} y={0}>
+          <p className="eyebrow">{eyebrow}</p>
+        </Reveal>
+      )}
+      <Reveal delay={70} y={16} blur={3}>
+        <h2 id={id} className="section-title">
+          {titlePart1} <span className="italic">{titlePart2}</span>
+        </h2>
+      </Reveal>
+      <Reveal delay={140} y={10}>
+        <p className="section-description">{description}</p>
+      </Reveal>
     </div>
   );
 };

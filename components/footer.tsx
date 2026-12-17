@@ -2,6 +2,7 @@ import { Send } from "lucide-react";
 
 import SocialMediaIcons from "./SocialMediaIcons";
 import { Button } from "./ui/button";
+import { Reveal } from "./ui/reveal";
 import { socialMedia } from "../data";
 import { site } from "@/data/site";
 
@@ -16,7 +17,7 @@ const Footer = () => {
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
-          <div>
+          <Reveal y={14}>
             <p className="eyebrow mb-4">05 — Contacto</p>
             <h2 id="contact-title" className="section-title">
               Trabajemos juntos
@@ -34,9 +35,9 @@ const Footer = () => {
                 {site.email}
               </a>
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col items-start gap-4">
+          <Reveal delay={80} y={14} className="flex flex-col items-start gap-4">
             <Button size="lg" asChild>
               <a href={mailto}>
                 Envíame un email
@@ -47,7 +48,7 @@ const Footer = () => {
               Se abrirá tu cliente de correo con el asunto listo. Respondo en
               menos de un día hábil.
             </p>
-          </div>
+          </Reveal>
         </div>
       </div>
 

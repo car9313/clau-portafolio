@@ -26,6 +26,7 @@ import {
 import { SkillCategory } from "../components/skills/skill-category";
 import { ToolGrid } from "../components/skills/tool-grid";
 import SectionTitle from "../components/section-title";
+import { Reveal } from "@/components/ui/reveal";
 
 const frontendSkills = [
   { name: "React", icon: <Atom /> },
@@ -78,30 +79,38 @@ export default function Skills() {
       />
 
       <div className="mb-8 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <SkillCategory
-          index={1}
-          title="Frontend"
-          description="Interfaces de usuario modernas"
-          icon={<Globe className="size-5" />}
-          skills={frontendSkills}
-        />
-        <SkillCategory
-          index={2}
-          title="Backend"
-          description="APIs y servicios robustos"
-          icon={<Server className="size-5" />}
-          skills={backendSkills}
-        />
-        <SkillCategory
-          index={3}
-          title="Bases de Datos"
-          description="Gestión eficiente de datos"
-          icon={<Database className="size-5" />}
-          skills={databaseSkills}
-        />
+        <Reveal delay={0} y={16} blur={2}>
+          <SkillCategory
+            index={1}
+            title="Frontend"
+            description="Interfaces de usuario modernas"
+            icon={<Globe className="size-5" />}
+            skills={frontendSkills}
+          />
+        </Reveal>
+        <Reveal delay={70} y={16} blur={2}>
+          <SkillCategory
+            index={2}
+            title="Backend"
+            description="APIs y servicios robustos"
+            icon={<Server className="size-5" />}
+            skills={backendSkills}
+          />
+        </Reveal>
+        <Reveal delay={140} y={16} blur={2}>
+          <SkillCategory
+            index={3}
+            title="Bases de Datos"
+            description="Gestión eficiente de datos"
+            icon={<Database className="size-5" />}
+            skills={databaseSkills}
+          />
+        </Reveal>
       </div>
 
-      <ToolGrid tools={tools} />
+      <Reveal delay={60} y={14}>
+        <ToolGrid tools={tools} />
+      </Reveal>
     </section>
   );
 }
