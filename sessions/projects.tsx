@@ -18,6 +18,7 @@ const Projects = () => {
     >
       <SectionTitle
         id="projects-title"
+        eyebrow="01 — Expedientes"
         titlePart1="Proyectos"
         titlePart2="Destacados"
         description="Proyectos reales, no demos de tutorial: cada folio se queda en la mesa mientras el siguiente lo cubre, y todos traen su repositorio, sus pruebas y las decisiones que los sostienen."

@@ -84,7 +84,7 @@ export default async function ProjectPage({
               {context.label}
             </span>
           </p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+          <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl">
             {project.title}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">

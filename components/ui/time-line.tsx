@@ -70,7 +70,7 @@ export default function Timeline() {
                 <p className="font-mono text-sm font-semibold text-primary">
                   {event.year}
                 </p>
-                <h3 className="mt-1 text-base font-semibold text-card-foreground">
+                <h3 className="mt-1 font-display text-xl leading-tight tracking-tight text-card-foreground sm:text-2xl">
                   {event.href ? (
                     <Link
                       href={event.href}

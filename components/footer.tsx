@@ -17,6 +17,7 @@ const Footer = () => {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
           <div>
+            <p className="eyebrow mb-4">05 — Contacto</p>
             <h2 id="contact-title" className="section-title">
               Trabajemos juntos
             </h2>

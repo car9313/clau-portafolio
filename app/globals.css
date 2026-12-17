@@ -118,6 +118,8 @@
   --font-mono:
     var(--font-roboto-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display:
+    var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -198,23 +200,82 @@
     @apply text-[13px] text-muted-foreground;
   }
 
+  /*
+   * Voz editorial: los titulares de sección pasan a Instrument Serif (400)
+   * con la segunda mitad en cursiva — contraste tipográfico, no de color, para
+   * no romper la regla de un solo acento. La prosa sigue en Inter.
+   */
   .section-title {
-    @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+    @apply font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl;
   }
 
   .section-description {
-    @apply mt-3 max-w-2xl text-base text-muted-foreground text-pretty sm:text-lg;
+    @apply mt-4 max-w-2xl text-base text-muted-foreground text-pretty sm:text-lg;
+  }
+
+  /*
+   * Etiqueta de sección con regla: mono (dato de índice), mayúsculas y un
+   * trazo corto delante. Sustituye al rótulo suelto y da ritmo de revista a
+   * cada apertura de sección.
+   */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 shrink-0 bg-current opacity-60;
   }
 
   /*
    * Título de sección dentro de un expediente. Antes era mono de 14px en
    * muted: más chico que el cuerpo de 16px de su propio bloque, así que se
-   * leía como etiqueta y no como título. Ahora usa la tipografía de display
-   * del sitio y una regla de sección arriba — el corte de folio, sin correr
-   * el texto de su margen izquierdo.
+   * leía como etiqueta y no como título. Ahora usa la voz display del sitio
+   * con una regla de sección arriba — el corte de folio, sin correr el texto
+   * de su margen izquierdo.
    */
   .folio-title {
-    @apply border-t border-border pt-4 text-lg font-bold tracking-tight text-foreground sm:text-xl;
+    @apply border-t border-border pt-4 font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl;
+  }
+
+  /*
+   * Banda invertida (Servicios): se redefinen los tokens semánticos en el
+   * propio contenedor, así los componentes que ya usan text-foreground,
+   * border-border, bg-primary… se adaptan solos y el tema claro/oscuro no
+   * necesita reglas paralelas. Es el único momento oscuro del tema claro
+   * (y un paso más profundo que el campo en oscuro) — el contrapunto de ritmo.
+   */
+  .band-invert {
+    --background: oklch(0.16 0.045 292);
+    --foreground: oklch(0.96 0.015 293);
+    --card: oklch(0.21 0.06 294);
+    --card-foreground: oklch(0.96 0.015 293);
+    --popover: oklch(0.21 0.06 294);
+    --popover-foreground: oklch(0.96 0.015 293);
+    --primary: oklch(0.78 0.125 290);
+    --primary-foreground: oklch(0.16 0.045 292);
+    --secondary: oklch(0.24 0.07 295);
+    --secondary-foreground: oklch(0.93 0.03 295);
+    --muted: oklch(0.24 0.07 295);
+    --muted-foreground: oklch(0.82 0.045 295);
+    --accent: oklch(0.24 0.07 295);
+    --accent-foreground: oklch(0.93 0.03 295);
+    --border: oklch(0.36 0.08 296 / 0.55);
+    --input: oklch(0.36 0.08 296 / 0.55);
+    --ring: oklch(0.78 0.125 290);
+    color: var(--foreground);
+    background-color: var(--background);
+    background-image:
+      var(--bg-noise),
+      radial-gradient(
+        1000px 460px at 82% -12%,
+        oklch(0.56 0.17 292 / 0.4),
+        transparent 70%
+      );
+    background-repeat: repeat, no-repeat;
+    background-size:
+      160px 160px,
+      auto;
   }
 }
 

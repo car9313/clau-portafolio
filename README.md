@@ -9,8 +9,8 @@ sin lorem ipsum, sin placeholders.
 - [Next.js 16](https://nextjs.org) (App Router, SSG) + React 19 + TypeScript
 - Tailwind CSS 4 con tokens OKLCH (`app/globals.css`)
 - [motion](https://motion.dev) para el sistema de movimiento
-- Fuentes locales (Inter + Roboto Mono vía `next/font/local`): `dev` y `build`
-  funcionan sin red
+- Fuentes locales (Inter + Roboto Mono + Instrument Serif vía
+  `next/font/local`): `dev` y `build` funcionan sin red
 
 ## Estructura
 

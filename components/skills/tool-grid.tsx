@@ -10,7 +10,7 @@ interface Tool {
 export function ToolGrid({ tools }: { tools: Tool[] }) {
   return (
     <div className="rounded-lg border border-border bg-card/50 p-6">
-      <h3 className="text-base font-semibold text-foreground">
+      <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground">
         Herramientas y tecnologías del día a día
       </h3>
       <p className="mt-1 text-sm text-muted-foreground">

@@ -22,10 +22,10 @@ const Hero = () => {
     >
       <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         <div>
-          <p className="data-label">{site.headline}</p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:mt-4 sm:text-5xl lg:text-6xl">
+          <p className="eyebrow">{site.headline}</p>
+          <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight text-balance sm:mt-5 sm:text-6xl lg:text-7xl">
             Software cuya calidad se puede{" "}
-            <span className="text-primary">comprobar</span>.
+            <span className="italic text-primary">comprobar</span>.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:mt-6 sm:text-lg">
             Ingeniera de Software especializada en desarrollo Full-Stack con

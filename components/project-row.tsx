@@ -75,7 +75,7 @@ export function ProjectRow({
 
           <h3
             id={`project-${project.id}-title`}
-            className="mt-2 text-xl font-bold tracking-tight text-balance sm:text-2xl"
+            className="mt-2 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl"
           >
             <Link
               href={`/proyectos/${project.id}`}

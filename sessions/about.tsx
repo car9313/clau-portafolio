@@ -10,6 +10,7 @@ export const About = () => {
     >
       <SectionTitle
         id="about-title"
+        eyebrow="04 — Trayectoria"
         titlePart1="Sobre"
         titlePart2="Mí"
         description="Ingeniera de software y desarrolladora web. Combino creatividad con metodologías ágiles, y solo publico aquí lo que puedo comprobar: cada hito enlaza a su expediente o a su repositorio."

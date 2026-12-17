@@ -71,6 +71,7 @@ export default function Skills() {
     >
       <SectionTitle
         id="skills-title"
+        eyebrow="02 — Habilidades"
         titlePart1="Habilidades"
         titlePart2="Técnicas"
         description="Tecnologías y herramientas con las que están construidos los expedientes publicados."
@@ -78,18 +79,21 @@ export default function Skills() {
 
       <div className="mb-8 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
         <SkillCategory
+          index={1}
           title="Frontend"
           description="Interfaces de usuario modernas"
           icon={<Globe className="size-5" />}
           skills={frontendSkills}
         />
         <SkillCategory
+          index={2}
           title="Backend"
           description="APIs y servicios robustos"
           icon={<Server className="size-5" />}
           skills={backendSkills}
         />
         <SkillCategory
+          index={3}
           title="Bases de Datos"
           description="Gestión eficiente de datos"
           icon={<Database className="size-5" />}

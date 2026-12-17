@@ -32,6 +32,27 @@ const robotoMono = localFont({
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
+// Voz display editorial: solo titulares, numeración de folio y acentos en
+// cursiva. La prosa sigue en Inter y el dato medible en Roboto Mono.
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "./fonts/instrument-serif-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/instrument-serif-italic-latin.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  display: "swap",
+  variable: "--font-instrument-serif",
+  adjustFontFallback: "Times New Roman",
+  fallback: ["ui-serif", "Georgia", "Times New Roman", "serif"],
+});
+
 // La imagen Open Graph se genera en build-time con `app/opengraph-image.tsx`
 // (no hay PNG estático que pueda quedar obsoleto ni devolver 404).
 export const metadata: Metadata = {
@@ -86,7 +107,7 @@ export default function RootLayout({
        */}
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${robotoMono.variable} font-sans antialiased`}
+        className={`${inter.variable} ${robotoMono.variable} ${instrumentSerif.variable} font-sans antialiased`}
       >
         <a
           href="#main"

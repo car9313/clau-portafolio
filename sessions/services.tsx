@@ -7,8 +7,12 @@ import { site } from "@/data/site";
 /**
  * Servicios como encargos que se pueden sostener con lo publicado en
  * /proyectos. La versión anterior (3 tarjetas idénticas con CTA repetida) se
- * sustituyó por una tabla de filas: servicio, para quién y qué se entrega.
- * Hay UNA sola llamada a la acción al final de la sección.
+ * sustituyó por una tabla de filas: folio, servicio, para quién y qué se
+ * entrega. Hay UNA sola llamada a la acción al final de la sección.
+ *
+ * La sección entera vive en una banda invertida (`.band-invert` en
+ * globals.css): es el único momento oscuro del tema claro y el contrapunto
+ * de ritmo entre Proyectos y Habilidades.
  */
 const services = [
   {
@@ -52,29 +56,41 @@ const Services = () => {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="section-container py-16 sm:py-24"
+      className="band-invert relative scroll-mt-28 border-y border-border py-16 sm:py-24"
     >
-      <SectionTitle
-        id="services-title"
-        titlePart1="Servicios de"
-        titlePart2="Desarrollo Web"
-        description="Trabajo sobre lo que demuestro en los expedientes: puertos sin deuda, calidad con gates y full-stack con TypeScript."
-      />
+      {/* Folio de agua: textura editorial, fuera del árbol accesible. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3 top-4 select-none font-display text-[10rem] leading-none sm:right-10 sm:text-[16rem]"
+        style={{ color: "var(--foreground)", opacity: 0.05 }}
+      >
+        03
+      </span>
 
-      <div className="border-b border-border">
-        {services.map((service) => (
-          <ServiceRow key={service.title} {...service} />
-        ))}
-      </div>
+      <div className="section-container">
+        <SectionTitle
+          id="services-title"
+          eyebrow="03 — Encargos"
+          titlePart1="Servicios de"
+          titlePart2="Desarrollo Web"
+          description="Trabajo sobre lo que demuestro en los expedientes: puertos sin deuda, calidad con gates y full-stack con TypeScript."
+        />
 
-      <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-sm text-muted-foreground text-pretty">
-          ¿Tu caso no encaja en ninguna fila? Cuéntamelo igual: se empieza
-          igual que un expediente, por lo que ya existe.
-        </p>
-        <Button asChild>
-          <a href={mailto}>Hablemos de tu proyecto</a>
-        </Button>
+        <div className="border-b border-border">
+          {services.map((service, index) => (
+            <ServiceRow key={service.title} index={index + 1} {...service} />
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-sm text-muted-foreground text-pretty">
+            ¿Tu caso no encaja en ninguna fila? Cuéntamelo igual: se empieza
+            igual que un expediente, por lo que ya existe.
+          </p>
+          <Button asChild>
+            <a href={mailto}>Hablemos de tu proyecto</a>
+          </Button>
+        </div>
       </div>
     </section>
   );
