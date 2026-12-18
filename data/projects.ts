@@ -286,4 +286,107 @@ export const projects: Project[] = [
       "El bundle inicial es un presupuesto, no un deseo: medir qué cuesta cada dependencia antes de importarla en la raíz",
     ],
   },
+  {
+    id: "dev-events",
+    title: "DevEvents · Plataforma de eventos para developers",
+    description:
+      "Explorar eventos, ver el detalle y reservar plaza; y del otro lado, un panel de organizador con métricas en SQL. Cuatro roles verificados en el servidor y cupo atómico.",
+    fullDescription:
+      "Next.js 16 (App Router, RSC) y React 19 sobre SQLite/libSQL con Drizzle ORM. Dos superficies sobre el mismo dominio: el catálogo público — home en español con buscador y hasta 6 próximos, /events con búsqueda q, filtros por tag y modalidad, Próximos/Pasados y paginación de 9 — y el panel del organizador: métricas globales calculadas en SQL, listado paginado de 10, alta/edición/borrado de eventos propios con imagen validada y gestión por evento con KPIs, tabla de reservas y export CSV. La administración aprueba solicitudes de rol, crea usuarios y audita cambios. Cuatro roles —visitante, attendee, organizer, admin— verificados en el servidor en proxy.ts y en cada server action: la UI solo oculta, nunca autoriza. El registro público siempre crea attendee; ser organizador se solicita y un admin lo aprueba. La reserva descuenta cupo de forma atómica con UNIQUE(event_id, attendee_email) y permite volver a reservar tras cancelar. Estado: F0–F3.7 completadas; pendientes F4 (check-in por QR y tablero en vivo) y F5 (calidad y despliegue, diferido en ADR-010).",
+    year: 2026,
+    role: "Producto, arquitectura y desarrollo",
+    duration: "Fases F0–F3.7 · en curso",
+    impact: [
+      "191 pruebas en 16 archivos con un gate único antes de dar algo por terminado: typecheck + lint + test + build",
+      "4 roles con permisos verificados en el servidor —en proxy.ts y en cada server action—: la UI solo oculta",
+      "Reservas con cupo atómico: UNIQUE(event_id, attendee_email) impide dobles reservas y cancelar permite rebook",
+      "Panel del organizador con métricas globales calculadas en SQL y export CSV por evento",
+    ],
+    features: [
+      "Home en español con buscador y hasta 6 próximos (sin pasados)",
+      "Catálogo /events con búsqueda q, filtros por tag y modalidad, Próximos/Pasados y paginación de 9",
+      "Badges «Últimos lugares» y «Cupo completo»; detalle con agenda, tags, organizador y eventos similares",
+      "Panel del organizador: métricas globales en SQL, listado paginado de 10 y alta/edición/borrado con imagen validada",
+      "Gestión por evento con KPIs, tabla de reservas y export CSV",
+      "Administración: solicitudes de rol, creación de usuarios, cambio de rol y auditoría",
+      "Registro público siempre como attendee; organizer se solicita y lo aprueba un admin",
+    ],
+    technologies: [
+      { name: "Next.js", category: "frontend" },
+      { name: "React", category: "frontend" },
+      { name: "TypeScript", category: "frontend" },
+      { name: "Tailwind CSS", category: "frontend" },
+      { name: "Drizzle ORM", category: "database" },
+      { name: "SQLite / libSQL", category: "database" },
+      { name: "better-auth", category: "tools" },
+      { name: "ImageKit", category: "tools" },
+      { name: "Vitest", category: "tools" },
+      { name: "pnpm", category: "tools" },
+    ],
+    stack: {
+      lanes: [
+        {
+          label: "Interfaz",
+          chips: [
+            { name: "Next.js", note: "App Router y RSC" },
+            { name: "React" },
+            { name: "TypeScript" },
+            { name: "Tailwind CSS" },
+          ],
+        },
+        {
+          label: "Datos y sesión",
+          chips: [
+            { name: "SQLite", note: "archivo local en dev" },
+            { name: "Drizzle ORM", note: "5 migraciones versionadas" },
+            { name: "better-auth", note: "sesión y roles" },
+            { name: "ImageKit", note: "imágenes validadas" },
+          ],
+        },
+        {
+          label: "Operación",
+          chips: [
+            { name: "Server Actions", note: "sin fetch a la propia API" },
+            { name: "proxy.ts", note: "guard de rutas en Next 16" },
+            { name: "Vitest", note: "191 pruebas en 16 archivos" },
+            { name: "pnpm", note: "verify: tipos, lint, tests y build" },
+          ],
+        },
+      ],
+      links: [
+        {
+          label:
+            "Las server actions leen y escriben con Drizzle; nunca hay fetch a la propia API desde un componente de servidor",
+          marks: ["Server Actions"],
+        },
+        {
+          label:
+            "Auth y permisos se verifican en proxy.ts y en cada action: la UI solo oculta, nunca autoriza",
+          marks: ["proxy.ts"],
+        },
+      ],
+      note: "F0–F3.7 completadas; pendiente F4 (check-in por QR y tablero en vivo) y F5 (calidad y despliegue, diferido — ADR-010).",
+    },
+    images: [
+      "/projects/dev-events/portada.png",
+      "/projects/dev-events/catalogo.png",
+      "/projects/dev-events/panel.png",
+    ],
+    githubUrl: "https://github.com/car9313/dev-events-next16-course",
+    status: "in-development",
+    context: "personal",
+    challenges: [
+      "El deploy en la nube quedó diferido a F5 (ADR-010): Turso está bloqueado desde Cuba; candidato Cloudflare D1 + Workers, con demo pública vía Cloudflare Tunnel",
+      "Hacer fetch a la propia API desde un componente de servidor ya costó un Digest 2197305865: la regla es importar la server action (ADR-003)",
+      "next/font/google colgaba el build por el proxy corporativo: fuentes self-hosted versionadas (ADR-002)",
+      "El cupo se descuenta de forma atómica con UNIQUE(event_id, attendee_email); al editar se revalida el cupo (R2) y al eliminar se avisa de las reservas (R4)",
+      "Registro público siempre attendee; el admin nunca se auto-asigna: ser organizer requiere solicitud aprobada",
+    ],
+    learnings: [
+      "Verificar el gate completo —typecheck, lint, tests y build— antes de dar algo por terminado convierte la calidad en una puerta, no en una intención",
+      "Las reglas de permisos se prueban en el servidor: una interfaz que oculta botones no es seguridad",
+      "Planear el deploy como fase explícita permitió seguir construyendo offline con SQLite local y fuentes versionadas",
+      "Cada cambio de schema va con migración de drizzle-kit: db:push solo sirve para explorar en local",
+    ],
+  },
 ];
