@@ -46,6 +46,15 @@ export const timelineEntries: TimelineEntry[] = [
       "112 pruebas en 10 archivos sobre el mismo data layer que renderiza la UI; el SearchDialog se carga diferido y el grid pagina al scroll.",
     href: "/proyectos/claudia-blog",
   },
+  {
+    year: 2026,
+    title: "DevEvents: plataforma de eventos con roles",
+    description:
+      "Plataforma de eventos para developers: catálogo público con reservas por cupo atómico y panel del organizador con métricas en SQL.",
+    details:
+      "191 pruebas en 16 archivos; cuatro roles verificados en el servidor y migraciones versionadas con drizzle-kit sobre SQLite.",
+    href: "/proyectos/dev-events",
+  },
 ];
 
 /** Etiquetas de contexto reutilizadas del modelo de proyectos. */
