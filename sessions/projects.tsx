@@ -1,13 +1,14 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 import SectionTitle from "@/components/section-title";
 import { ProjectRow } from "@/components/project-row";
-import { projects } from "@/data/projects";
+import { Button } from "@/components/ui/button";
+import { featuredProjects, projects } from "@/data/projects";
 
 /**
- * Índice de expedientes. La versión anterior (grid de tarjetas + modal +
- * scroll infinito) escondía lo mejor de cada proyecto tras dos clics y
- * paginaba una lista de 2 elementos. Aquí cada proyecto muestra desde el
- * índice su métrica estrella, su stack y su estado; el detalle vive en
- * `/proyectos/[id]`.
+ * Selección curada de expedientes. La pila sticky de folios funciona con una
+ * lista corta; el catálogo completo, con filtros, vive en `/proyectos`.
  */
 const Projects = () => {
   return (
@@ -20,19 +21,29 @@ const Projects = () => {
         id="projects-title"
         titlePart1="Proyectos"
         titlePart2="Destacados"
-        description="Proyectos reales, no demos de tutorial: cada folio se queda en la mesa mientras el siguiente lo cubre, y todos traen su repositorio, sus pruebas y las decisiones que los sostienen."
+        description="Una selección de los proyectos más representativos. El catálogo completo permite filtrar por contexto, estado y tecnología."
       />
 
       <div className="[&>*+*]:mt-6 lg:[&>*+*]:mt-10">
-        {projects.map((project, index) => (
+        {featuredProjects.map((project, index) => (
           <ProjectRow key={project.id} project={project} index={index} />
         ))}
       </div>
 
-      <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
-        {projects.length} expedientes publicados. Cada cifra citada existe en
-        su repositorio.
-      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {featuredProjects.length} de {projects.length} expedientes destacados.
+          Los proyectos personales incluyen repositorio público, pruebas y
+          accesibilidad; los de empresa, su stack y decisiones con el código
+          privado.
+        </p>
+        <Button asChild>
+          <Link href="/proyectos">
+            Ver todos los proyectos ({projects.length})
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
     </section>
   );
 };

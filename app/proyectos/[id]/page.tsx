@@ -55,7 +55,7 @@ export default async function ProjectPage({
     <main id="main" className="min-h-screen w-full">
       <article className="section-container max-w-4xl pt-28 pb-28 sm:pb-20 lg:pb-16">
         <Link
-          href="/#projects"
+          href="/proyectos"
           className="inline-flex items-center gap-1.5 rounded-sm font-mono text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />

@@ -25,7 +25,7 @@ export const site = {
   role: "Desarrolladora Full-Stack",
   headline: "Ingeniera de Software",
   tagline:
-    "Puertos, productos y plataformas cuya calidad se puede comprobar: pruebas, accesibilidad y rendimiento verificados, sin métricas inventadas.",
+    "Productos y plataformas cuya calidad se puede comprobar en los proyectos públicos; los corporativos cuentan su stack y sus decisiones, sin métricas inventadas.",
 
   /** Dominio definitivo. Mientras sea placeholder, solo afecta a metadata. */
   url:
@@ -49,7 +49,7 @@ export const site = {
  * se inventan. Si el proyecto cambia, se actualiza aquí.
  */
 export const heroMetrics = [
-  { value: 724, label: "pruebas automatizadas", source: "231 + 178 + 12 e2e + 112 + 191 en los cuatro proyectos" },
+  { value: 954, label: "pruebas automatizadas", source: "231 + 178 + 12 e2e + 112 + 191 + 230 en los cinco proyectos públicos" },
   { value: 249, label: "países con datos reales", source: "Dashboard React" },
   { value: 14, label: "artículos publicados", source: "DevBlog" },
   { value: 0, label: "datos inventados", source: "política del portafolio" },

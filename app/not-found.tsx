@@ -28,7 +28,7 @@ export default function NotFound() {
           ))}
         </ul>
         <Button className="mt-8" asChild>
-          <Link href="/#projects">Volver a proyectos</Link>
+          <Link href="/proyectos">Volver a proyectos</Link>
         </Button>
       </div>
     </main>
