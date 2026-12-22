@@ -29,9 +29,10 @@ const Hero = () => {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:mt-6 sm:text-lg">
             Ingeniera de Software especializada en desarrollo Full-Stack con
-            React, Next.js y arquitecturas modernas. Cada proyecto de este
-            portafolio trae sus pruebas, su accesibilidad auditada y las
-            decisiones que lo sostienen.
+            React, Next.js, Angular y arquitecturas modernas. Los proyectos
+            personales traen su repositorio público con pruebas y accesibilidad
+            auditada; los de empresa, su stack y las decisiones que los
+            sostienen, con el código privado.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">

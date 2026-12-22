@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Portafolio de Claudia Alfonso, desarrolladora full-stack especializada en React, Next.js, TypeScript y Node.js. Expedientes de proyectos con pruebas, accesibilidad y rendimiento verificados.",
+    "Portafolio de Claudia Alfonso, desarrolladora full-stack especializada en React, Next.js, Angular, TypeScript y Node.js. Expedientes de proyectos personales y de empresa con evidencia verificable donde el código es público.",
   keywords: [
     "Desarrolladora Full-Stack",
     "React",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} | ${site.role}`,
     description:
-      "Expedientes de proyectos full-stack con React y Next.js: métricas reales, pruebas publicadas y cero datos inventados.",
+      "Expedientes de proyectos full-stack con React, Next.js y Angular: evidencia en los proyectos públicos, stack y decisiones en los corporativos, sin datos inventados.",
     url: site.url,
     siteName: "Portafolio de Claudia Alfonso",
     locale: "es_ES",

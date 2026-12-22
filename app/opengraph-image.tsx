@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { site } from "@/data/site";
+import { heroMetrics, site } from "@/data/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -68,7 +68,7 @@ export default async function OpengraphImage() {
               color: "#9d97ab",
             }}
           >
-            <span style={{ display: "flex" }}>724 pruebas</span>
+            <span style={{ display: "flex" }}>{`${heroMetrics[0].value} pruebas`}</span>
             <span style={{ display: "flex" }}>6 gates de CI</span>
             <span style={{ display: "flex" }}>249 países reales</span>
           </div>
